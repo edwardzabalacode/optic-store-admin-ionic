@@ -1,0 +1,47 @@
+import { Brand } from './brand.interface';
+import { Category } from './category.interface';
+import { Gender } from './gender.interface';
+import { GoodList } from './good-list.interface';
+import { ImageData } from './image-data.interface';
+import { LensStyle } from './lens-style.interface';
+import { Material } from './material.interface';
+import { ProductVariant } from './product-variant.interface';
+import { Shape } from './shape.interface';
+import { Size } from './size.interface';
+
+export interface Product {
+  id: number;
+  documentId: string;
+  title: string;
+  description: string;
+  active: boolean;
+  price: number;
+  highlight: boolean;
+  slug: string;
+  favorites_count: number;
+  views_count: number;
+  has_discount: boolean;
+  discount_rate: number;
+  categories: Category[];
+  lists: GoodList[];
+  brand: Brand;
+  shape: Shape;
+  genders: Gender[];
+  material: Material;
+  style?: LensStyle;
+  sizes: Size[];
+  product_variants: ProductVariant[];
+  images: ImageData[] | null;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string;
+  sku: string;
+  frontal_shape_size?: string;
+  rod_shape_size?: string;
+  lens_width?: string;
+  lens_height?: string;
+  bridge_size?: string;
+  image_url?: string;
+  main_image?: string;
+  variants_count?: number;
+}

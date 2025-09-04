@@ -1,0 +1,77 @@
+<div class="image-upload-container">
+  <!-- Images Preview -->
+  @if (uploadedImages.length > 0) {
+    <div class="images-preview">
+      <ion-list-header>
+        <ion-label>
+          <h3>Imágenes seleccionadas ({{ uploadedImages.length }})</h3>
+        </ion-label>
+      </ion-list-header>
+      
+      <div class="images-grid">
+        @for (image of uploadedImages; track image.previewUrl) {
+          <div class="image-item">
+            <img [src]="image.previewUrl" [alt]="image.name" />
+            <div class="image-overlay">
+              <ion-button 
+                fill="clear" 
+                color="light" 
+                size="small"
+                (click)="removeImage(image)">
+                <ion-icon name="close" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+            <div class="image-info">
+              <ion-label class="image-name">{{ image.name }}</ion-label>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Upload Area -->
+  <div class="upload-section">
+    @if (uploadedImages.length === 0) {
+      <!-- Empty State -->
+      <div class="upload-empty-state" (click)="showImageOptions()">
+        <ion-icon name="cloud-upload-outline" size="large"></ion-icon>
+        <ion-text>
+          <h3>Subir Imágenes</h3>
+          <p>Toca para seleccionar imágenes desde tu galería o tomar una foto</p>
+          <p class="file-info">PNG, JPG hasta {{ maxFileSize / 1000000 }}MB</p>
+        </ion-text>
+      </div>
+    } @else {
+      <!-- Add More Images Button -->
+      <ion-item button (click)="showImageOptions()" lines="none">
+        <ion-icon name="add-circle" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Agregar más imágenes</h3>
+          <p>{{ multiple ? 'Múltiples imágenes permitidas' : 'Una imagen solamente' }}</p>
+        </ion-label>
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+    }
+  </div>
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+    <ion-item color="danger" lines="none">
+      <ion-icon name="alert-circle" slot="start"></ion-icon>
+      <ion-label>
+        <p>{{ errorMessage }}</p>
+      </ion-label>
+    </ion-item>
+  }
+
+  <!-- Loading State -->
+  @if (uploading) {
+    <div class="loading-container">
+      <ion-progress-bar type="indeterminate"></ion-progress-bar>
+      <ion-text>
+        <p>Procesando imágenes...</p>
+      </ion-text>
+    </div>
+  }
+</div>

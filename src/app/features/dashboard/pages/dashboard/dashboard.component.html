@@ -1,0 +1,156 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Resumen del negocio
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Resumen del negocio</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="dashboard-container">
+    <div class="welcome-section">
+      <p>Monitorea el rendimiento de tu tienda óptica</p>
+    </div>
+
+    <!-- Loading state -->
+    @if (isLoading) {
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="6" class="metric-col" *ngFor="let item of [1,2,3,4,5,6]">
+            <ion-card class="metric-card loading-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <ion-skeleton-text [animated]="true" style="width: 24px; height: 24px; border-radius: 50%;"></ion-skeleton-text>
+                  <ion-skeleton-text [animated]="true" style="width: 60%; height: 16px;"></ion-skeleton-text>
+                </div>
+                <ion-skeleton-text [animated]="true" style="width: 80%; height: 32px; margin-top: 12px;"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 50%; height: 14px; margin-top: 8px;"></ion-skeleton-text>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    }
+
+    <!-- Dashboard content -->
+    @if (!isLoading) {
+      <ion-grid>
+        <ion-row>
+          <!-- Daily Orders -->
+          <ion-col size="12" size-md="6" class="metric-col">
+            <ion-card class="metric-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <div class="metric-icon orders-icon">
+                    <ion-icon name="bag"></ion-icon>
+                  </div>
+                  <div class="metric-info">
+                    <h3 class="metric-title">Pedidos Hoy</h3>
+                    <div class="metric-value">{{ dashboardData.dailyOrders }}</div>
+                    <p class="metric-subtitle">Nuevos pedidos</p>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <!-- Monthly Orders -->
+          <ion-col size="12" size-md="6" class="metric-col">
+            <ion-card class="metric-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <div class="metric-icon orders-monthly-icon">
+                    <ion-icon name="calendar"></ion-icon>
+                  </div>
+                  <div class="metric-info">
+                    <h3 class="metric-title">Pedidos del Mes</h3>
+                    <div class="metric-value">{{ dashboardData.monthlyOrders }}</div>
+                    <p class="metric-subtitle">Acumulado mensual</p>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <!-- Daily Revenue -->
+          <ion-col size="12" size-md="6" class="metric-col">
+            <ion-card class="metric-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <div class="metric-icon revenue-icon">
+                    <ion-icon name="cash"></ion-icon>
+                  </div>
+                  <div class="metric-info">
+                    <h3 class="metric-title">Ingresos Hoy</h3>
+                    <div class="metric-value">${{ dashboardData.dailyRevenue | number:'1.2-2' }}</div>
+                    <p class="metric-subtitle">Ventas del día</p>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <!-- Monthly Revenue -->
+          <ion-col size="12" size-md="6" class="metric-col">
+            <ion-card class="metric-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <div class="metric-icon revenue-monthly-icon">
+                    <ion-icon name="trending-up"></ion-icon>
+                  </div>
+                  <div class="metric-info">
+                    <h3 class="metric-title">Ingresos del Mes</h3>
+                    <div class="metric-value">${{ dashboardData.monthlyRevenue | number:'1.2-2' }}</div>
+                    <p class="metric-subtitle">Acumulado mensual</p>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <!-- Daily Users -->
+          <ion-col size="12" size-md="6" class="metric-col">
+            <ion-card class="metric-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <div class="metric-icon users-icon">
+                    <ion-icon name="people"></ion-icon>
+                  </div>
+                  <div class="metric-info">
+                    <h3 class="metric-title">Usuarios Hoy</h3>
+                    <div class="metric-value">{{ dashboardData.dailyUsers }}</div>
+                    <p class="metric-subtitle">Registros del día</p>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <!-- Monthly Users -->
+          <ion-col size="12" size-md="6" class="metric-col">
+            <ion-card class="metric-card">
+              <ion-card-content>
+                <div class="metric-header">
+                  <div class="metric-icon users-monthly-icon">
+                    <ion-icon name="stats-chart"></ion-icon>
+                  </div>
+                  <div class="metric-info">
+                    <h3 class="metric-title">Usuarios del Mes</h3>
+                    <div class="metric-value">{{ dashboardData.monthlyUsers }}</div>
+                    <p class="metric-subtitle">Crecimiento mensual</p>
+                  </div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    }
+  </div>
+</ion-content>

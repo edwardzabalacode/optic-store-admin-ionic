@@ -1,0 +1,10 @@
+ion-tabs {
+  margin-top: 56px;
+}
+
+ion-tab-bar {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-medium);
+  --color-selected: var(--ion-color-primary);
+  border-bottom: 1px solid var(--ion-color-light-shade);
+}

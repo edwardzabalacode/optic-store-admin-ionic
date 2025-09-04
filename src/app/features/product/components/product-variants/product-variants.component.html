@@ -1,0 +1,109 @@
+<div class="variants-section">
+  <ion-list-header>
+    <ion-label>
+      <h2>Variantes del Producto</h2>
+    </ion-label>
+    <ion-button fill="clear" (click)="addVariant()">
+      <ion-icon name="add" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-list-header>
+
+  @if (variants.length === 0) {
+    <!-- Empty State -->
+    <div class="empty-state">
+      <ion-icon name="color-palette-outline" size="large"></ion-icon>
+      <ion-text>
+        <h3>No hay variantes</h3>
+        <p>Agrega al menos una variante para el producto</p>
+      </ion-text>
+      <ion-button (click)="addVariant()" expand="block" fill="outline">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Agregar Variante
+      </ion-button>
+    </div>
+  } @else {
+    <!-- Variants List -->
+    @for (variant of variants; track $index; let variantIndex = $index) {
+      <ion-card class="variant-card">
+        <ion-card-header>
+          <ion-card-title>
+            <div class="variant-header">
+              <span>Variante {{ variantIndex + 1 }}</span>
+              <ion-button 
+                fill="clear" 
+                color="danger" 
+                size="small"
+                (click)="removeVariant(variantIndex)">
+                <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content [formGroup]="variant">
+          <!-- Colors Selection -->
+          <ion-item button="true" (click)="showColorPicker(variantIndex)">
+            <ion-label>
+              <h3>Colores</h3>
+              <p>{{ getSelectedColorNames(variant) }}</p>
+            </ion-label>
+            <div slot="end" class="selected-colors">
+              @for (colorId of variant.get('colors')?.value; track colorId) {
+                <div 
+                  class="color-dot" 
+                  [style.background-color]="getColorHex(colorId)">
+                </div>
+              }
+            </div>
+            <ion-icon name="chevron-forward" slot="end"></ion-icon>
+          </ion-item>
+          
+          @if (variant.get('colors')?.hasError('required') && variant.get('colors')?.touched) {
+            <ion-note color="danger" class="error-note">Debes seleccionar al menos un color</ion-note>
+          }
+
+          <!-- Images Section -->
+          <div class="images-section">
+            <ion-item lines="none">
+              <ion-label>
+                <h3>Imágenes</h3>
+              </ion-label>
+              <ion-button 
+                fill="clear" 
+                slot="end" 
+                (click)="showImageOptions(variantIndex)">
+                <ion-icon name="camera" slot="icon-only"></ion-icon>
+              </ion-button>
+            </ion-item>
+
+            <div class="images-grid">
+              @for (image of variant.get('images')?.value; track $index; let i = $index) {
+                <div class="image-item">
+                  <img [src]="getImagePreview(image)" [alt]="'Variant image ' + (i + 1)">
+                  <div class="image-overlay">
+                    <ion-button 
+                      fill="clear" 
+                      color="danger" 
+                      size="small"
+                      (click)="removeImage(i, variantIndex)">
+                      <ion-icon name="close" slot="icon-only"></ion-icon>
+                    </ion-button>
+                  </div>
+                  <ion-label class="image-name">
+                    {{ image.name || 'Imagen ' + (i + 1) }}
+                  </ion-label>
+                </div>
+              }
+
+              <!-- Add Image Button -->
+              <div class="add-image-item" (click)="showImageOptions(variantIndex)">
+                <ion-icon name="camera-outline" size="large"></ion-icon>
+                <ion-label>Agregar imagen</ion-label>
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+</div> 

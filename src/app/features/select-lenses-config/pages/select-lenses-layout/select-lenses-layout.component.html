@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Configuración de Lentes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-tabs>
+  <ion-tab-bar slot="top">
+    <ion-tab-button tab="lens-types" href="/tabs/select-lenses-config/lens-types">
+      <ion-icon name="glasses-outline"></ion-icon>
+      <ion-label>Tipos</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="lens-usage" href="/tabs/select-lenses-config/lens-usage">
+      <ion-icon name="eye-outline"></ion-icon>
+      <ion-label>Uso</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="lens-distance" href="/tabs/select-lenses-config/lens-distance">
+      <ion-icon name="resize-outline"></ion-icon>
+      <ion-label>Distancia</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="lens-packages" href="/tabs/select-lenses-config/lens-packages">
+      <ion-icon name="cube-outline"></ion-icon>
+      <ion-label>Paquetes</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="lens-options" href="/tabs/select-lenses-config/lens-options">
+      <ion-icon name="options-outline"></ion-icon>
+      <ion-label>Opciones</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+  
+  <router-outlet></router-outlet>
+</ion-tabs>

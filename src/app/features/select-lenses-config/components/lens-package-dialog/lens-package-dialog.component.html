@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Paquete de Lentes' : 'Agregar Paquete de Lentes' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="onCancel()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="image-upload-container">
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Vista previa de la imagen">
+        <ion-button fill="clear" class="remove-image" (click)="removeImage()">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="upload-area" *ngIf="!imagePreview">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none">
+        <ion-button fill="outline" (click)="fileInput.click()">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Seleccionar Imagen
+        </ion-button>
+      </div>
+    </div>
+
+    <app-ui-input
+      label="Nombre *"
+      placeholder="Ingrese el nombre"
+      formControlName="title"
+      [control]="$any(form.get('title'))"
+      [errorMessage]="getFieldErrorMessage('title')">
+    </app-ui-input>
+
+    <div class="ui-textarea-wrapper">
+      <label class="ui-input-label">Descripción</label>
+      <ion-textarea 
+        formControlName="description"
+        placeholder="Ingrese la descripción"
+        rows="3"
+        class="ui-textarea">
+      </ion-textarea>
+    </div>
+
+    <app-ui-input
+      label="Orden *"
+      type="number"
+      placeholder="0"
+      formControlName="sort"
+      [control]="$any(form.get('sort'))"
+      [errorMessage]="getFieldErrorMessage('sort')">
+    </app-ui-input>
+
+    <ion-progress-bar *ngIf="isUploading" type="indeterminate"></ion-progress-bar>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <app-ui-button
+      type="submit"
+      variant="primary"
+      expand="block"
+      [disabled]="form.invalid || isUploading"
+      [loading]="isUploading"
+      [icon]="isEditMode ? 'checkmark' : 'add'"
+      (click)="onSubmit()"
+      class="submit-button">
+      {{ isEditMode ? 'Actualizar Paquete de Lentes' : 'Crear Paquete de Lentes' }}
+    </app-ui-button>
+  </ion-toolbar>
+</ion-footer> 

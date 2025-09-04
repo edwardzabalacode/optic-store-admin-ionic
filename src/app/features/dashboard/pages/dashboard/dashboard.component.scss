@@ -1,0 +1,176 @@
+.dashboard-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  margin-bottom: 32px;
+  
+  p {
+    font-size: 1rem;
+    color: var(--ion-text-color-secondary);
+    margin: 0;
+    text-align: left;
+  }
+}
+
+.metric-col {
+  padding: 8px;
+}
+
+.metric-card {
+  margin: 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--ion-border-color);
+  background: var(--ion-card-background);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+  
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+.loading-card {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  
+  ion-icon {
+    font-size: 24px;
+    color: white;
+  }
+  
+  &.orders-icon {
+    background: linear-gradient(135deg, #FF6B35, #ff7a49);
+  }
+  
+  &.orders-monthly-icon {
+    background: linear-gradient(135deg, #10B981, #28c494);
+  }
+  
+  &.revenue-icon {
+    background: linear-gradient(135deg, #3B82F6, #60A5FA);
+  }
+  
+  &.revenue-monthly-icon {
+    background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+  }
+  
+  &.users-icon {
+    background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  }
+  
+  &.users-monthly-icon {
+    background: linear-gradient(135deg, #EF4444, #F87171);
+  }
+}
+
+.metric-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.metric-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ion-text-color-secondary);
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ion-text-color);
+  margin: 0 0 4px 0;
+  line-height: 1.1;
+}
+
+.metric-subtitle {
+  font-size: 0.75rem;
+  color: var(--ion-text-color-secondary);
+  margin: 0;
+  font-weight: 400;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .welcome-section {
+    margin-bottom: 24px;
+    
+    h2 {
+      font-size: 1.75rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+    }
+  }
+  
+  .metric-col {
+    padding: 6px;
+  }
+  
+  .metric-card {
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+  
+  .metric-header {
+    gap: 12px;
+  }
+  
+  .metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+  
+  .metric-value {
+    font-size: 1.75rem;
+  }
+}
+
+// Loading skeleton animations
+.loading-card .metric-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+ion-skeleton-text {
+  --border-radius: 8px;
+}

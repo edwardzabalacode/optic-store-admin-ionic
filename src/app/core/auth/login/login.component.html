@@ -1,0 +1,73 @@
+<ion-content class="login-content">
+  <div class="login-container">
+
+    <!-- Login Form -->
+    <div class="login-form-container">
+      <div class="login-title">
+        <h1>Log in</h1>
+        <p>By logging in, you agree to our <a href="#" class="terms-link">Terms of Use</a>.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <!-- Email Field -->
+        <app-ui-input
+          label="Email"
+          type="email"
+          placeholder="Your email"
+          formControlName="email"
+          [errorMessage]="getFieldError('email') || undefined"
+          [clearInput]="true">
+        </app-ui-input>
+
+        <!-- Password Field -->
+        <app-ui-input
+          label="Password"
+          type="password"
+          placeholder="Your password"
+          formControlName="password"
+          [errorMessage]="getFieldError('password') || undefined"
+          [clearInput]="true">
+        </app-ui-input>
+
+        <!-- Connect Button -->
+        <app-ui-button
+          type="submit"
+          variant="primary"
+          expand="block"
+          [loading]="loading"
+          class="connect-button">
+          {{ loading ? 'Signing in...' : 'Sign in' }}
+        </app-ui-button>
+
+        <!-- Divider -->
+        <app-divider text="Or"></app-divider>
+
+        <!-- Social Login Buttons -->
+        <div class="social-buttons">
+          <app-ui-button
+            variant="social"
+            expand="block"
+            icon="logo-google"
+            (click)="loginWithGoogle()"
+            class="social-button">
+            Sign in with Google
+          </app-ui-button>
+
+          <app-ui-button
+            variant="social"
+            expand="block"
+            icon="logo-facebook"
+            (click)="loginWithFacebook()"
+            class="social-button">
+            Sign in with Facebook
+          </app-ui-button>
+        </div>
+
+        <!-- Privacy Policy -->
+        <div class="privacy-policy">
+          <p>For more information, please see our <a href="#" class="privacy-link">Privacy policy</a>.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</ion-content>

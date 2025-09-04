@@ -1,0 +1,344 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ modalTitle }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="dismiss()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="product-form-content">
+  @if (loading) {
+    <!-- Loading State -->
+    <div class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text>
+        <p>Cargando formulario...</p>
+      </ion-text>
+    </div>
+  } @else {
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <!-- Basic Information Section -->
+      <div class="form-section">
+        <ion-list-header>
+          <ion-label>
+            <h2>Información Básica</h2>
+          </ion-label>
+        </ion-list-header>
+
+        <app-ui-input
+          label="Título *"
+          placeholder="Ingrese el título del producto"
+          formControlName="title"
+          [control]="titleControl"
+          [errorMessage]="getFieldErrorMessage('title')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="Slug *"
+          placeholder="URL amigable (se genera automáticamente)"
+          formControlName="slug"
+          [control]="slugControl"
+          [errorMessage]="getFieldErrorMessage('slug')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="Precio *"
+          type="number"
+          placeholder="0.00"
+          formControlName="price"
+          [control]="priceControl"
+          [errorMessage]="getFieldErrorMessage('price')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="SKU *"
+          placeholder="Código único del producto"
+          formControlName="sku"
+          [control]="skuControl"
+          [errorMessage]="getFieldErrorMessage('sku')">
+        </app-ui-input>
+
+        <div class="ui-textarea-wrapper">
+          <label class="ui-input-label">Descripción *</label>
+          <ion-textarea 
+            formControlName="description"
+            placeholder="Descripción detallada del producto"
+            rows="4"
+            class="ui-textarea"
+            [class.ion-invalid]="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+          </ion-textarea>
+          @if (getFieldErrorMessage('description')) {
+            <ion-note class="ui-input-error">{{ getFieldErrorMessage('description') }}</ion-note>
+          }
+        </div>
+      </div>
+
+      <!-- Images Section -->
+      <div class="form-section">
+        <ion-list-header>
+          <ion-label>
+            <h2>Imágenes del Producto</h2>
+          </ion-label>
+        </ion-list-header>
+
+        <app-image-upload 
+          [multiple]="true" 
+          [maxFileSize]="5000000"
+          (filesSelected)="onProductImagesSelected($event)">
+        </app-image-upload>
+      </div>
+
+      <!-- Product Characteristics Section -->
+      <div class="form-section">
+        <ion-list-header>
+          <ion-label>
+            <h2>Características</h2>
+          </ion-label>
+        </ion-list-header>
+
+        <ion-item button="true" id="categories-trigger">
+          <ion-label>Categorías</ion-label>
+          <ion-chip slot="end" *ngFor="let catId of productForm.get('categories')?.value" color="primary">
+            <ion-label>{{ getCategoryName(catId) }}</ion-label>
+          </ion-chip>
+          <ion-popover trigger="categories-trigger" [showBackdrop]="false">
+            <ng-template>
+              <ion-content>
+                <ion-list>
+                  <ion-item *ngFor="let category of categories">
+                    <ion-checkbox 
+                      [checked]="isCategorySelected(category.id)"
+                      (ionChange)="toggleCategory(category.id)">
+                    </ion-checkbox>
+                    <ion-label class="ion-margin-start">{{ category.title }}</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-content>
+            </ng-template>
+          </ion-popover>
+        </ion-item>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Marca *</label>
+          <ion-select 
+            formControlName="brand"
+            placeholder="Seleccionar marca"
+            interface="popover"
+            class="ui-select"
+            [class.ion-invalid]="productForm.get('brand')?.invalid && productForm.get('brand')?.touched">
+            <ion-select-option *ngFor="let brand of brands" [value]="brand.id">
+              {{ brand.title }}
+            </ion-select-option>
+          </ion-select>
+          @if (getFieldErrorMessage('brand')) {
+            <ion-note class="ui-input-error">{{ getFieldErrorMessage('brand') }}</ion-note>
+          }
+        </div>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Forma *</label>
+          <ion-select 
+            formControlName="shape"
+            placeholder="Seleccionar forma"
+            interface="popover"
+            class="ui-select"
+            [class.ion-invalid]="productForm.get('shape')?.invalid && productForm.get('shape')?.touched">
+            <ion-select-option *ngFor="let shape of shapes" [value]="shape.id">
+              {{ shape.title }}
+            </ion-select-option>
+          </ion-select>
+          @if (getFieldErrorMessage('shape')) {
+            <ion-note class="ui-input-error">{{ getFieldErrorMessage('shape') }}</ion-note>
+          }
+        </div>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Material *</label>
+          <ion-select 
+            formControlName="material"
+            placeholder="Seleccionar material"
+            interface="popover"
+            class="ui-select"
+            [class.ion-invalid]="productForm.get('material')?.invalid && productForm.get('material')?.touched">
+            <ion-select-option *ngFor="let material of materials" [value]="material.id">
+              {{ material.name }}
+            </ion-select-option>
+          </ion-select>
+          @if (getFieldErrorMessage('material')) {
+            <ion-note class="ui-input-error">{{ getFieldErrorMessage('material') }}</ion-note>
+          }
+        </div>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Géneros *</label>
+          <ion-select 
+            formControlName="genders"
+            placeholder="Seleccionar géneros"
+            multiple="true"
+            interface="popover"
+            class="ui-select"
+            [class.ion-invalid]="productForm.get('genders')?.invalid && productForm.get('genders')?.touched">
+            <ion-select-option *ngFor="let gender of genders" [value]="gender.id">
+              {{ gender.name }}
+            </ion-select-option>
+          </ion-select>
+          @if (getFieldErrorMessage('genders')) {
+            <ion-note class="ui-input-error">{{ getFieldErrorMessage('genders') }}</ion-note>
+          }
+        </div>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Estilo de Lente</label>
+          <ion-select 
+            formControlName="style"
+            placeholder="Seleccionar estilo"
+            interface="popover"
+            class="ui-select">
+            <ion-select-option *ngFor="let style of lensStyles" [value]="style.id">
+              {{ style.name }}
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Tamaños</label>
+          <ion-select 
+            formControlName="sizes"
+            placeholder="Seleccionar tamaños"
+            multiple="true"
+            interface="popover"
+            class="ui-select">
+            <ion-select-option *ngFor="let size of sizes" [value]="size.id">
+              {{ size.name }}
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Good Lists</label>
+          <ion-select 
+            formControlName="lists"
+            placeholder="Seleccionar listas"
+            multiple="true"
+            interface="popover"
+            class="ui-select">
+            <ion-select-option *ngFor="let list of goodLists" [value]="list.id">
+              {{ list.title }}
+            </ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <!-- Measurements Section -->
+      <div class="form-section">
+        <ion-list-header>
+          <ion-label>
+            <h2>Medidas del Lente</h2>
+          </ion-label>
+        </ion-list-header>
+
+        <app-ui-input
+          label="Tamaño Frontal"
+          type="number"
+          placeholder="ej: 52"
+          formControlName="frontal_shape_size"
+          [control]="frontalShapeSizeControl"
+          [errorMessage]="getFieldErrorMessage('frontal_shape_size')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="Tamaño de la Varilla"
+          type="number"
+          placeholder="ej: 140"
+          formControlName="rod_shape_size"
+          [control]="rodShapeSizeControl"
+          [errorMessage]="getFieldErrorMessage('rod_shape_size')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="Ancho del Lente"
+          type="number"
+          placeholder="ej: 52"
+          formControlName="lens_width"
+          [control]="lensWidthControl"
+          [errorMessage]="getFieldErrorMessage('lens_width')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="Alto del Lente"
+          type="number"
+          placeholder="ej: 40"
+          formControlName="lens_height"
+          [control]="lensHeightControl"
+          [errorMessage]="getFieldErrorMessage('lens_height')">
+        </app-ui-input>
+
+        <app-ui-input
+          label="Tamaño del Puente"
+          type="number"
+          placeholder="ej: 18"
+          formControlName="bridge_size"
+          [control]="bridgeSizeControl"
+          [errorMessage]="getFieldErrorMessage('bridge_size')">
+        </app-ui-input>
+      </div>
+
+      <!-- Configuration Section -->
+      <div class="form-section">
+        <ion-list-header>
+          <ion-label>
+            <h2>Configuración</h2>
+          </ion-label>
+        </ion-list-header>
+
+        <ion-item>
+          <ion-checkbox formControlName="active"></ion-checkbox>
+          <ion-label class="ion-margin-start">Producto Activo</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-checkbox formControlName="highlight"></ion-checkbox>
+          <ion-label class="ion-margin-start">Producto Destacado</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-checkbox formControlName="has_discount"></ion-checkbox>
+          <ion-label class="ion-margin-start">Tiene Descuento</ion-label>
+        </ion-item>
+
+        @if (productForm.get('has_discount')?.value) {
+          <app-ui-input
+            label="Porcentaje de Descuento"
+            type="number"
+            placeholder="0"
+            formControlName="discount_rate"
+            [control]="discountRateControl"
+            [errorMessage]="getFieldErrorMessage('discount_rate')">
+          </app-ui-input>
+        }
+      </div>
+
+      <!-- Product Variants Section -->
+      <app-product-variants [variantsFormArray]="variantsFormArray"></app-product-variants>
+    </form>
+  }
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <app-ui-button
+      type="submit"
+      variant="primary"
+      expand="block"
+      [disabled]="productForm.invalid || loading"
+      [loading]="loading"
+      [icon]="isEditMode ? 'checkmark' : 'add'"
+      (click)="onSubmit()"
+      class="submit-button">
+      {{ isEditMode ? 'Actualizar Producto' : 'Crear Producto' }}
+    </app-ui-button>
+  </ion-toolbar>
+</ion-footer>

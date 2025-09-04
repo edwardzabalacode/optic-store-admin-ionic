@@ -1,0 +1,272 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      @if (order) {
+        Orden #{{ order.documentId }}
+      } @else {
+        Detalle de Orden
+      }
+    </ion-title>
+    @if (!loading && order) {
+      <ion-buttons slot="end">
+        <ion-button (click)="showStatusActions()">
+          <ion-icon name="settings-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (loading) {
+    <div class="ion-padding ion-text-center">
+      <ion-spinner></ion-spinner>
+      <p>Cargando detalle de la orden...</p>
+    </div>
+  }
+
+  @if (!loading && order) {
+    <div class="ion-padding">
+      <!-- Order Info Card -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Información General</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="order-info">
+            <div class="info-row">
+              <div class="info-item">
+                <ion-label>Estado:</ion-label>
+                <ion-badge [color]="getStatusColor(order.status_order)">
+                  {{ getStatusLabel(order.status_order) }}
+                </ion-badge>
+              </div>
+            </div>
+            
+            <div class="info-row">
+              <div class="info-item">
+                <ion-label>Usuario:</ion-label>
+                <span>{{ order.user || 'Usuario desconocido' }}</span>
+              </div>
+            </div>
+            
+            <div class="info-row">
+              <div class="info-item">
+                <ion-label>Total:</ion-label>
+                <span class="total-amount">{{ order.total | currency }}</span>
+              </div>
+            </div>
+            
+            <div class="info-row">
+              <div class="info-item">
+                <ion-label>Fecha:</ion-label>
+                <span>{{ order.createdAt | date:'short' }}</span>
+              </div>
+            </div>
+            
+            @if (order.shipping_method) {
+              <div class="info-row">
+                <div class="info-item">
+                  <ion-label>Envío:</ion-label>
+                  <span>{{ order.shipping_method.name }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Order Items -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Productos ({{ order.order_items.length }})</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          @for (item of order.order_items; track item.id) {
+            <div class="order-item">
+              <div class="item-header">
+                @if (item.variant?.images?.[0]) {
+                  <img 
+                    [src]="IMAGE_URL + item.variant.images[0].url" 
+                    [alt]="item.product?.title"
+                    class="item-image">
+                }
+                <div class="item-info">
+                  <h4>{{ item.product?.title || 'Producto' }}</h4>
+                  <p class="item-variant">{{ item.variant?.name || 'Variante desconocida' }}</p>
+                  @if (item.size?.name) {
+                    <p class="item-size">Talla: {{ item.size.name }}</p>
+                  }
+                  @if (item.variant?.colors?.length) {
+                    <p class="item-colors">{{ getFormattedColors(item.variant.colors) }}</p>
+                  }
+                </div>
+                <div class="item-price">
+                  <span class="price-amount">${{ item.price }}</span>
+                  <span class="price-qty">x{{ item.quantity }}</span>
+                </div>
+              </div>
+
+              <!-- Lens Details Accordion -->
+              @if (item.lens_type) {
+                <ion-accordion-group>
+                  <ion-accordion value="lens-details">
+                    <ion-item slot="header">
+                      <ion-label>Detalles de Lentes</ion-label>
+                    </ion-item>
+                    <div slot="content" class="lens-details">
+                      <ion-list>
+                        <ion-item>
+                          <ion-label>
+                            <h3>Tipo de Lente</h3>
+                            <p>{{ item.lens_type.name }}</p>
+                          </ion-label>
+                          <ion-badge slot="end" color="primary">${{ item.lens_type.price }}</ion-badge>
+                        </ion-item>
+                        
+                        @if (item.lens_usage) {
+                          <ion-item>
+                            <ion-label>
+                              <h3>Uso</h3>
+                              <p>{{ item.lens_usage.title }}</p>
+                            </ion-label>
+                          </ion-item>
+                        }
+                        
+                        @if (item.lens_distance) {
+                          <ion-item>
+                            <ion-label>
+                              <h3>Distancia</h3>
+                              <p>{{ item.lens_distance.label }}</p>
+                            </ion-label>
+                          </ion-item>
+                        }
+                        
+                        @if (item.lens_package) {
+                          <ion-item>
+                            <ion-label>
+                              <h3>Paquete</h3>
+                              <p>{{ item.lens_package.title }}</p>
+                            </ion-label>
+                          </ion-item>
+                        }
+                        
+                        @if (item.lens_options && item.lens_options.length > 0) {
+                          @for (option of item.lens_options; track option.id) {
+                            <ion-item>
+                              <ion-label>
+                                <h3>{{ option.title }}</h3>
+                                @if (option.has_discount) {
+                                  <p>Descuento: {{ option.discount_rate }}%</p>
+                                }
+                              </ion-label>
+                              <ion-badge slot="end" color="secondary">${{ option.price }}</ion-badge>
+                            </ion-item>
+                          }
+                        }
+                      </ion-list>
+                      
+                      <!-- Prescription Details -->
+                      @if (item.order_prescription) {
+                        <div class="prescription-details">
+                          <h4>Prescripción</h4>
+                          <div class="prescription-grid">
+                            <div class="eye-section">
+                              <h5>Ojo Derecho (OD)</h5>
+                              <ion-grid>
+                                <ion-row>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Esfera</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.right_sphere || '0.00'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Cilindro</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.right_cylinder || '0.00'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                </ion-row>
+                                <ion-row>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Eje</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.right_axis || '0'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Adición</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.right_add || '0.00'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                </ion-row>
+                              </ion-grid>
+                            </div>
+                            
+                            <div class="eye-section">
+                              <h5>Ojo Izquierdo (OI)</h5>
+                              <ion-grid>
+                                <ion-row>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Esfera</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.left_sphere || '0.00'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Cilindro</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.left_cylinder || '0.00'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                </ion-row>
+                                <ion-row>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Eje</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.left_axis || '0'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                  <ion-col size="6">
+                                    <ion-item lines="none">
+                                      <ion-label position="stacked">Adición</ion-label>
+                                      <ion-input readonly [value]="item.order_prescription.left_add || '0.00'"></ion-input>
+                                    </ion-item>
+                                  </ion-col>
+                                </ion-row>
+                              </ion-grid>
+                            </div>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  </ion-accordion>
+                </ion-accordion-group>
+              }
+            </div>
+            
+            @if (!$last) {
+              <ion-item-divider></ion-item-divider>
+            }
+          }
+        </ion-card-content>
+      </ion-card>
+    </div>
+  }
+
+  @if (!loading && !order) {
+    <div class="ion-padding ion-text-center">
+      <ion-icon name="alert-circle-outline" size="large" color="warning"></ion-icon>
+      <h2>Orden no encontrada</h2>
+      <p>No se pudo cargar la información de esta orden.</p>
+      <ion-button (click)="goBack()" fill="outline">
+        Volver a la lista
+      </ion-button>
+    </div>
+  }
+</ion-content> 

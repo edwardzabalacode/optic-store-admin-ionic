@@ -1,0 +1,61 @@
+/* Tabs Container with Pill Design */
+ion-tabs {
+  position: relative;
+}
+
+ion-tab-bar {
+  --background: transparent;
+  --border: none;
+  position: relative;
+  margin: 12px;
+  background: var(--ion-item-background);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  /* Remove default Ionic styling */
+  --ion-tab-bar-background: transparent;
+  --ion-tab-bar-border-color: transparent;
+}
+
+ion-tab-button {
+  --background: transparent;
+  --background-focused: transparent;
+  --color: var(--ion-text-color);
+  --color-selected: var(--ion-color-primary-contrast);
+  border-radius: 16px;
+  margin: 2px;
+  position: relative;
+  transition: all 0.3s ease;
+  min-height: 48px;
+  
+  /* Remove default ripple effect */
+  --ripple-color: transparent;
+}
+
+ion-tab-button.tab-selected {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  transform: scale(1.02);
+}
+
+ion-tab-button.tab-selected ion-icon,
+ion-tab-button.tab-selected ion-label {
+  color: var(--ion-color-primary-contrast) !important;
+}
+
+/* Icon and Label Styling */
+ion-tab-button ion-icon {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+ion-tab-button ion-label {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+ion-tab-button.tab-selected ion-label {
+  font-weight: 600;
+}

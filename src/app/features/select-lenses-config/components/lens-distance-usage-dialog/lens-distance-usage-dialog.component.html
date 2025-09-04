@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Uso de Distancia' : 'Nuevo Uso de Distancia' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="onCancel()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="image-upload-container">
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Vista previa de la imagen">
+        <ion-button fill="clear" class="remove-image" (click)="removeImage()">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="upload-area" *ngIf="!imagePreview">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none">
+        <ion-button fill="outline" (click)="fileInput.click()">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Seleccionar imagen
+        </ion-button>
+      </div>
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Etiqueta *</ion-label>
+      <ion-input formControlName="label" placeholder="Ingrese la etiqueta" required></ion-input>
+    </ion-item>
+    <div class="error-message" *ngIf="form.get('label')?.hasError('required') && form.get('label')?.touched">
+      La etiqueta es requerida
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea formControlName="description" placeholder="Ingrese la descripción" rows="3"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Distancia *</ion-label>
+      <ion-input formControlName="distance" placeholder="Ingrese la distancia" required></ion-input>
+    </ion-item>
+    <div class="error-message" *ngIf="form.get('distance')?.hasError('required') && form.get('distance')?.touched">
+      La distancia es requerida
+    </div>
+    <div class="error-message" *ngIf="form.get('distance')?.hasError('min') && form.get('distance')?.touched">
+      La distancia debe ser mayor o igual a 0
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Usos de Lentes *</ion-label>
+      <ion-select formControlName="lens_usages" multiple="true" placeholder="Selecciona usos de lentes" required>
+        @for (usage of lensUsages; track usage.id) {
+          <ion-select-option [value]="usage.id">{{usage.title}}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <div class="error-message" *ngIf="form.get('lens_usages')?.hasError('required') && form.get('lens_usages')?.touched">
+      Debes seleccionar al menos un uso de lente
+    </div>
+
+    <ion-progress-bar *ngIf="isUploading" type="indeterminate"></ion-progress-bar>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="onCancel()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button type="submit" [disabled]="form.invalid || isUploading" (click)="onSubmit()">
+        {{ isEditMode ? 'Actualizar' : 'Crear' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer> 

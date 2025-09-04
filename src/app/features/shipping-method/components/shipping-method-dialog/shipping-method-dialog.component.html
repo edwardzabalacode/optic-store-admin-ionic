@@ -1,0 +1,137 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar' : 'Crear' }} Método de Envío</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onCancel()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="p-4">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Nombre -->
+    <ion-item class="mb-4 rounded-lg" [class.ion-invalid]="getFieldError('name')">
+      <ion-label position="stacked">Nombre *</ion-label>
+      <ion-input 
+        formControlName="name" 
+        placeholder="Ingrese el nombre del método"
+        [clearInput]="true">
+      </ion-input>
+      @if (getFieldError('name')) {
+        <ion-note slot="error">{{ getFieldError('name') }}</ion-note>
+      }
+    </ion-item>
+
+    <!-- Descripción -->
+    <ion-item class="mb-4 rounded-lg">
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea 
+        formControlName="description" 
+        placeholder="Descripción del método de envío"
+        rows="3">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- Precio -->
+    <ion-item class="mb-4 rounded-lg" [class.ion-invalid]="getFieldError('price')">
+      <ion-label position="stacked">Precio *</ion-label>
+      <ion-input 
+        type="number" 
+        formControlName="price" 
+        placeholder="0.00"
+        min="0"
+        step="0.01">
+      </ion-input>
+      <ion-note slot="helper">Precio en USD</ion-note>
+      @if (getFieldError('price')) {
+        <ion-note slot="error">{{ getFieldError('price') }}</ion-note>
+      }
+    </ion-item>
+
+    <!-- Tiempo de Entrega -->
+    <ion-item class="mb-4 rounded-lg" [class.ion-invalid]="getFieldError('estimated_delivery')">
+      <ion-label position="stacked">Tiempo de Entrega *</ion-label>
+      <ion-input 
+        formControlName="estimated_delivery" 
+        placeholder="ej: 3-5 días hábiles"
+        [clearInput]="true">
+      </ion-input>
+      @if (getFieldError('estimated_delivery')) {
+        <ion-note slot="error">{{ getFieldError('estimated_delivery') }}</ion-note>
+      }
+    </ion-item>
+
+    <!-- Proveedor -->
+    <ion-item class="mb-4 rounded-lg" [class.ion-invalid]="getFieldError('provider')">
+      <ion-label position="stacked">Proveedor *</ion-label>
+      <ion-input 
+        formControlName="provider" 
+        placeholder="ej: FedEx, UPS, DHL"
+        [clearInput]="true">
+      </ion-input>
+      @if (getFieldError('provider')) {
+        <ion-note slot="error">{{ getFieldError('provider') }}</ion-note>
+      }
+    </ion-item>
+
+    <!-- Monto Mínimo -->
+    <ion-item class="mb-4 rounded-lg" [class.ion-invalid]="getFieldError('min_order_total')">
+      <ion-label position="stacked">Monto Mínimo de Orden</ion-label>
+      <ion-input 
+        type="number" 
+        formControlName="min_order_total" 
+        placeholder="0.00"
+        min="0"
+        step="0.01">
+      </ion-input>
+      <ion-note slot="helper">Monto mínimo requerido para este método</ion-note>
+      @if (getFieldError('min_order_total')) {
+        <ion-note slot="error">{{ getFieldError('min_order_total') }}</ion-note>
+      }
+    </ion-item>
+
+    <!-- Monto Máximo -->
+    <ion-item class="mb-4 rounded-lg" [class.ion-invalid]="getFieldError('max_order_total')">
+      <ion-label position="stacked">Monto Máximo de Orden</ion-label>
+      <ion-input 
+        type="number" 
+        formControlName="max_order_total" 
+        placeholder="Ilimitado"
+        min="0"
+        step="0.01">
+      </ion-input>
+      <ion-note slot="helper">Dejar vacío para ilimitado</ion-note>
+      @if (getFieldError('max_order_total')) {
+        <ion-note slot="error">{{ getFieldError('max_order_total') }}</ion-note>
+      }
+    </ion-item>
+
+    <!-- Estado Activo -->
+    <ion-item class="mb-6 rounded-lg">
+      <ion-checkbox formControlName="active" slot="start"></ion-checkbox>
+      <ion-label class="ml-2">
+        <h3>Método activo</h3>
+        <p class="text-sm text-gray-600">El método estará disponible para los clientes</p>
+      </ion-label>
+    </ion-item>
+  </form>
+</ion-content>
+
+<!-- Footer with actions -->
+<ion-footer class="border-t bg-white">
+  <ion-toolbar>
+    <div class="flex justify-end space-x-3 px-4 py-2">
+      <ion-button fill="clear" (click)="onCancel()" color="medium">
+        Cancelar
+      </ion-button>
+      <ion-button 
+        (click)="onSubmit()" 
+        [disabled]="!form.valid"
+        [color]="form.valid ? 'primary' : 'medium'">
+        {{ isEditMode ? 'Actualizar' : 'Crear' }}
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer> 

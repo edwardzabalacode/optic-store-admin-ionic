@@ -1,0 +1,89 @@
+// Ionic Modal Styles with Tailwind
+ion-content {
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+ion-item {
+  --border-radius: 12px;
+  --background: white;
+  --border-color: var(--ion-color-light);
+  margin-bottom: 1rem;
+  border: 1px solid var(--ion-color-light);
+  
+  &.ion-invalid {
+    --border-color: var(--ion-color-danger);
+    border-color: var(--ion-color-danger);
+  }
+}
+
+ion-input, ion-textarea {
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+ion-footer {
+  ion-toolbar {
+    --background: white;
+    --border-top: 1px solid var(--ion-color-light);
+  }
+}
+
+// Tailwind utility classes
+.p-4 {
+  padding: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.space-x-3 > * + * {
+  margin-left: 0.75rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.border-t {
+  border-top: 1px solid var(--ion-color-light);
+}
+
+.bg-white {
+  background-color: white;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-gray-600 {
+  color: #6b7280;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+} 

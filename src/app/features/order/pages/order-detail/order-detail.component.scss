@@ -1,0 +1,220 @@
+// Order Info Styles
+.order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ion-color-light);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      
+      ion-label {
+        font-weight: 500;
+        color: var(--ion-color-medium);
+      }
+      
+      span {
+        color: var(--ion-color-dark);
+      }
+      
+      .total-amount {
+        font-weight: bold;
+        color: var(--ion-color-success);
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+// Order Items Styles
+.order-item {
+  margin-bottom: 24px;
+  
+  .item-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    
+    .item-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--ion-color-light);
+    }
+    
+    .item-info {
+      flex: 1;
+      
+      h4 {
+        margin: 0 0 4px 0;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: var(--ion-color-dark);
+      }
+      
+      p {
+        margin: 2px 0;
+        font-size: 0.9rem;
+        color: var(--ion-color-medium);
+        
+        &.item-variant {
+          font-weight: 500;
+        }
+      }
+    }
+    
+    .item-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      
+      .price-amount {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--ion-color-success);
+      }
+      
+      .price-qty {
+        font-size: 0.9rem;
+        color: var(--ion-color-medium);
+      }
+    }
+  }
+}
+
+// Lens Details Styles
+.lens-details {
+  padding: 16px;
+  
+  ion-list {
+    background: transparent;
+  }
+  
+  ion-item {
+    --background: transparent;
+    --border-color: var(--ion-color-light);
+    
+    ion-label h3 {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    
+    ion-label p {
+      margin: 0;
+      color: var(--ion-color-medium);
+    }
+  }
+}
+
+// Prescription Details Styles
+.prescription-details {
+  margin-top: 24px;
+  
+  h4 {
+    margin: 0 0 16px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--ion-color-primary);
+    text-align: center;
+  }
+  
+  .prescription-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    
+    .eye-section {
+      h5 {
+        margin: 0 0 12px 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+        text-align: center;
+        padding: 8px;
+        background: var(--ion-color-light);
+        border-radius: 8px;
+      }
+      
+      ion-grid {
+        padding: 0;
+      }
+      
+      ion-col {
+        padding: 4px;
+      }
+      
+      ion-item {
+        --background: transparent;
+        margin: 4px 0;
+        
+        ion-label {
+          font-size: 0.9rem;
+          color: var(--ion-color-medium);
+        }
+        
+        ion-input {
+          --background: var(--ion-color-light);
+          --border-radius: 4px;
+          --padding-start: 8px;
+          --padding-end: 8px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// Card Styles
+ion-card {
+  margin: 16px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  ion-card-header {
+    padding: 16px 20px 8px 20px;
+    
+    ion-card-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--ion-color-primary);
+    }
+  }
+  
+  ion-card-content {
+    padding: 8px 20px 20px 20px;
+  }
+}
+
+// Loading and Empty States
+.ion-text-center {
+  padding: 40px 20px;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin: 16px 0;
+  }
+  
+  h2 {
+    color: var(--ion-color-dark);
+    margin: 16px 0 8px 0;
+  }
+}

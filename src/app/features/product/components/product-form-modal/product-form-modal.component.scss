@@ -1,0 +1,145 @@
+.product-form-content {
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  
+  ion-spinner {
+    margin-bottom: 1rem;
+  }
+  
+  ion-text p {
+    color: var(--ion-color-medium);
+    text-align: center;
+  }
+}
+
+.form-section {
+  margin-bottom: 1rem;
+  
+  ion-list-header {
+    background: var(--ion-color-light);
+    
+    ion-label h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ion-color-primary);
+      margin: 0;
+    }
+  }
+}
+
+.error-note {
+  font-size: 0.75rem;
+  margin: 0.25rem 1rem;
+  display: block;
+}
+
+.submit-button {
+  margin: 1rem;
+}
+
+// Category chips styling
+ion-chip {
+  margin: 0.125rem;
+  
+  ion-label {
+    font-size: 0.75rem;
+  }
+}
+
+// Form validation styles
+ion-item {
+  ion-input.ion-invalid,
+  ion-textarea.ion-invalid,
+  ion-select.ion-invalid {
+    --border-color: var(--ion-color-danger);
+    --highlight-color-focused: var(--ion-color-danger);
+  }
+}
+
+// Popover content styling
+ion-popover {
+  ion-content {
+    --background: var(--ion-color-light);
+  }
+  
+  ion-item {
+    --background: transparent;
+  }
+}
+
+// UI Input and Select styling similar to ui-input component
+.ui-textarea-wrapper,
+.ui-select-wrapper {
+  margin-bottom: 16px;
+}
+
+.ui-input-label {
+  display: block;
+  color: var(--ion-text-color-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+.ui-textarea {
+  --background: var(--ion-item-background);
+  --border-radius: 20px;
+  --border-width: 1px;
+  --border-color: var(--ion-border-color);
+  --border-style: solid;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-text-color-secondary);
+  font-size: 16px;
+  min-height: 120px;
+}
+
+.ui-textarea.ion-invalid {
+  --border-color: var(--ion-color-danger);
+}
+
+.ui-select {
+  --background: var(--ion-item-background);
+  --border-radius: 20px;
+  --border-width: 1px;
+  --border-color: var(--ion-border-color);
+  --border-style: solid;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-text-color-secondary);
+  height: 48px;
+  font-size: 16px;
+}
+
+.ui-select.ion-invalid {
+  --border-color: var(--ion-color-danger);
+}
+
+.ui-input-error {
+  color: var(--ion-color-danger);
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+// Footer styling
+ion-footer {
+  ion-toolbar {
+    --background: var(--ion-color-light-shade);
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+}

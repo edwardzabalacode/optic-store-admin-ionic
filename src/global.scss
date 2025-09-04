@@ -9,6 +9,7 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
+
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -25,6 +26,8 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -34,4 +37,106 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+/* Custom Design System Colors */
+:root {
+  /* Primary Colors */
+  --ion-color-primary: #FF6B35;
+  --ion-color-primary-rgb: 255, 107, 53;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e05e2f;
+  --ion-color-primary-tint: #ff7a49;
+
+  /* Background Colors */
+  --ion-background-color: #F5F5F5;
+  --ion-background-color-rgb: 245, 245, 245;
+  
+  /* Card/Surface Colors */
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+  
+  /* Text Colors */
+  --ion-text-color: #1A1A1A;
+  --ion-text-color-rgb: 26, 26, 26;
+  --ion-text-color-secondary: #6B7280;
+  --ion-text-color-secondary-rgb: 107, 114, 128;
+  
+  /* Border Colors */
+  --ion-border-color: #E5E7EB;
+  --ion-input-border-color: #E5E7EB;
+  
+  /* Success Color (for social buttons) */
+  --ion-color-success: #10B981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0e9f72;
+  --ion-color-success-tint: #28c494;
+}
+
+/* Global Typography */
+ion-card-title {
+  color: var(--ion-text-color);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+ion-label {
+  color: var(--ion-text-color-secondary);
+  font-weight: 500;
+}
+
+/* Input Styling */
+ion-input {
+  --background: var(--ion-item-background);
+  --border-radius: 12px;
+  --border-width: 1px;
+  --border-color: var(--ion-border-color);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --color: var(--ion-text-color);
+}
+
+ion-item {
+  --background: transparent;
+  --border-radius: 12px;
+  --border-width: 1px;
+  --border-color: var(--ion-border-color);
+  margin-bottom: 16px;
+}
+
+/* Button Styling */
+ion-button.primary-button {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  --border-radius: 12px;
+  height: 48px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+ion-button.social-button {
+  --background: var(--ion-item-background);
+  --color: var(--ion-text-color);
+  --border-radius: 12px;
+  --border-width: 1px;
+  --border-color: var(--ion-border-color);
+  height: 48px;
+  font-weight: 500;
+}
+
+/* Tab Bar Variables */
+:root {
+  /* Tab specific colors - maintaining existing design system */
+  --ion-tab-bar-background-color: var(--ion-item-background);
+  --ion-tab-button-background: transparent;
+  --ion-tab-button-background-active: var(--ion-color-primary);
+  --ion-tab-button-color: var(--ion-text-color);
+  --ion-tab-button-color-active: var(--ion-color-primary-contrast);
+  --ion-tab-button-border-radius: 16px;
+  --ion-tab-bar-border-radius: 20px;
+}
+
+

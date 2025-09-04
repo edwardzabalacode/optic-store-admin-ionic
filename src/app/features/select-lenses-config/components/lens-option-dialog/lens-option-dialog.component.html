@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Opción de Lentes' : 'Agregar Opción de Lentes' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="onCancel()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+    <app-ui-input
+      label="Uso *"
+      placeholder="Ingrese el uso"
+      formControlName="use_for"
+      [control]="$any(form.get('use_for'))"
+      [errorMessage]="getFieldErrorMessage('use_for')">
+    </app-ui-input>
+
+    <div class="ui-textarea-wrapper">
+      <label class="ui-input-label">Descripción del Uso</label>
+      <ion-textarea 
+        formControlName="use_for_description"
+        placeholder="Ingrese la descripción del uso"
+        rows="3"
+        class="ui-textarea">
+      </ion-textarea>
+    </div>
+
+    <app-ui-input
+      label="Título *"
+      placeholder="Ingrese el título"
+      formControlName="title"
+      [control]="$any(form.get('title'))"
+      [errorMessage]="getFieldErrorMessage('title')">
+    </app-ui-input>
+
+    <div class="checkbox-group">
+      <ion-item>
+        <ion-checkbox formControlName="premium" slot="start"></ion-checkbox>
+        <ion-label>Premium</ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-checkbox formControlName="highlight" slot="start"></ion-checkbox>
+        <ion-label>Destacado</ion-label>
+      </ion-item>
+    </div>
+
+    <app-ui-input
+      label="Precio *"
+      type="number"
+      placeholder="0.00"
+      formControlName="price"
+      [control]="$any(form.get('price'))"
+      [errorMessage]="getFieldErrorMessage('price')">
+    </app-ui-input>
+
+    <app-ui-input
+      label="Orden *"
+      type="number"
+      placeholder="0"
+      formControlName="sort"
+      [control]="$any(form.get('sort'))"
+      [errorMessage]="getFieldErrorMessage('sort')">
+    </app-ui-input>
+
+    <div class="ui-select-wrapper">
+      <label class="ui-input-label">Paquetes de Lentes *</label>
+      <ion-select 
+        formControlName="lens_packages"
+        placeholder="Selecciona paquetes de lentes"
+        multiple="true"
+        interface="popover"
+        class="ui-select"
+        [class.ion-invalid]="form.get('lens_packages')?.invalid && form.get('lens_packages')?.touched">
+        @for (pkg of lensPackages; track pkg.id) {
+          <ion-select-option [value]="pkg.id">{{pkg.title}}</ion-select-option>
+        }
+      </ion-select>
+      @if (getFieldErrorMessage('lens_packages')) {
+        <ion-note class="ui-input-error">{{ getFieldErrorMessage('lens_packages') }}</ion-note>
+      }
+    </div>
+
+    <ion-item>
+      <ion-checkbox formControlName="has_discount" slot="start"></ion-checkbox>
+      <ion-label>Tiene Descuento</ion-label>
+    </ion-item>
+
+    @if (form.get('has_discount')?.value) {
+      <app-ui-input
+        label="Tasa de Descuento (%) *"
+        type="number"
+        placeholder="0-100"
+        formControlName="discount_rate"
+        [control]="$any(form.get('discount_rate'))"
+        [errorMessage]="getFieldErrorMessage('discount_rate')">
+      </app-ui-input>
+    }
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <app-ui-button
+      type="submit"
+      variant="primary"
+      expand="block"
+      [disabled]="form.invalid"
+      [icon]="isEditMode ? 'checkmark' : 'add'"
+      (click)="onSubmit()"
+      class="submit-button">
+      {{ isEditMode ? 'Actualizar Opción de Lentes' : 'Crear Opción de Lentes' }}
+    </app-ui-button>
+  </ion-toolbar>
+</ion-footer> 

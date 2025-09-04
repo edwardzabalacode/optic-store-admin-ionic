@@ -1,0 +1,137 @@
+.image-upload-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+// Images Grid
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.image-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-overlay {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    
+    ion-button {
+      --background: rgba(0, 0, 0, 0.5);
+      --border-radius: 50%;
+      --padding-start: 8px;
+      --padding-end: 8px;
+      --min-height: 32px;
+      --min-width: 32px;
+    }
+  }
+
+  .image-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: 0.5rem;
+
+    .image-name {
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+  }
+}
+
+// Upload Empty State
+.upload-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  border: 2px dashed var(--ion-color-medium);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--ion-color-light);
+
+  ion-icon {
+    color: var(--ion-color-medium);
+    margin-bottom: 1rem;
+  }
+
+  ion-text {
+    h3 {
+      color: var(--ion-color-dark);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--ion-color-medium);
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .file-info {
+      font-size: 0.75rem;
+      color: var(--ion-color-medium-shade);
+    }
+  }
+
+  &:hover {
+    border-color: var(--ion-color-primary);
+    background: var(--ion-color-primary-tint);
+    
+    ion-icon {
+      color: var(--ion-color-primary);
+    }
+
+    ion-text h3 {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+
+  ion-progress-bar {
+    width: 100%;
+  }
+
+  ion-text p {
+    color: var(--ion-color-medium);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+}
+
+// Error styling
+ion-item[color="danger"] {
+  --background: var(--ion-color-danger-tint);
+  --color: var(--ion-color-danger-shade);
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}

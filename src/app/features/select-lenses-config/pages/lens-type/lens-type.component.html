@@ -1,0 +1,110 @@
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h1>Tipos de Lentes</h1>
+  </div>
+
+  <!-- Search Bar with Add Button and Reorder Toggle -->
+  <div class="search-container">
+    <ion-searchbar 
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchInput($event)"
+      placeholder="Buscar tipos de lentes...">
+    </ion-searchbar>
+    
+    <ion-button 
+      fill="clear" 
+      class="reorder-button"
+      [color]="reorderEnabled ? 'primary' : 'medium'"
+      (click)="toggleReorder()">
+      <ion-icon name="reorder-three" slot="icon-only"></ion-icon>
+    </ion-button>
+    
+    <ion-button 
+      fill="solid" 
+      class="add-button"
+      (click)="openModal()">
+      <ion-icon name="add" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading) {
+    <ion-list>
+      @for (item of [1,2,3,4,5]; track item) {
+        <ion-item>
+          <ion-avatar slot="start">
+            <ion-skeleton-text animated></ion-skeleton-text>
+          </ion-avatar>
+          <ion-label>
+            <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text>
+            <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  } @else if (filteredLensTypes.length === 0) {
+    <!-- Empty State -->
+    <div class="empty-state">
+      <ion-icon name="glasses-outline" size="large"></ion-icon>
+      <ion-text>
+        <h2>No hay tipos de lentes</h2>
+        <p>@if (searchTerm) {
+            Intenta con otros términos de búsqueda
+          } @else {
+            Comienza creando tu primer tipo de lente
+          }</p>
+      </ion-text>
+      <ion-button (click)="openModal()" expand="block" fill="outline">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Crear Tipo
+      </ion-button>
+    </div>
+  } @else {
+    <!-- Lens Types List -->
+    <ion-list inset>
+      <ion-reorder-group [disabled]="!reorderEnabled" (ionItemReorder)="handleReorder($event)">
+        @for (lensType of filteredLensTypes; track lensType.id) {
+          <ion-item>
+            <!-- Avatar -->
+            <ion-avatar slot="start">
+              <div class="lens-type-avatar">
+                <ion-icon name="glasses-outline"></ion-icon>
+              </div>
+            </ion-avatar>
+
+            <ion-label>
+              <h2>{{ lensType.name }}</h2>
+              @if (lensType.usage) {
+                <p>{{ lensType.usage }}</p>
+              }
+              <div class="item-meta">
+                @if (lensType.recommend) {
+                  <h3 class="recommended">Recomendado</h3>
+                }
+                @if (lensType.price !== undefined) {
+                  <h3 class="price">{{ lensType.price | currency }}</h3>
+                }
+                @if (lensType.sort !== undefined) {
+                  <h3 class="order">Orden: {{ lensType.sort }}</h3>
+                }
+              </div>
+            </ion-label>
+            
+            @if (!reorderEnabled) {
+              <ion-button fill="clear" slot="end" (click)="showActions(lensType)">
+                <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+              </ion-button>
+            }
+            
+            <ion-reorder slot="end"></ion-reorder>
+          </ion-item>
+        }
+      </ion-reorder-group>
+    </ion-list>
+  }
+</ion-content>

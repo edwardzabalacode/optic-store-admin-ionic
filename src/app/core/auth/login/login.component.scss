@@ -1,0 +1,81 @@
+.login-content {
+  --background: var(--ion-background-color);
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.login-form-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 32px;
+  
+  h1 {
+    color: var(--ion-text-color);
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+  }
+  
+  p {
+    color: var(--ion-text-color-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.terms-link, .privacy-link {
+  color: var(--ion-color-primary);
+  text-decoration: none;
+  font-weight: 500;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.email-info {
+  color: var(--ion-text-color-secondary);
+  font-size: 14px;
+  text-align: left;
+  margin: -8px 0 24px 0;
+}
+
+.connect-button {
+  margin: 16px 0;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-button {
+  --ion-color-primary: var(--ion-text-color);
+}
+
+.privacy-policy {
+  text-align: center;
+  margin-top: 32px;
+  
+  p {
+    color: var(--ion-text-color-secondary);
+    font-size: 13px;
+    margin: 0;
+  }
+}

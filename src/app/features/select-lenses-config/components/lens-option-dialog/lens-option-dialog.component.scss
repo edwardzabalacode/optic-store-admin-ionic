@@ -1,0 +1,26 @@
+.form-container {
+  padding: 16px;
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+  font-size: 0.75rem;
+  padding: 4px 16px 8px 16px;
+}
+
+.checkbox-group {
+  margin: 8px 0;
+}
+
+ion-item {
+  --inner-padding-end: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 8px;
+}
+
+ion-footer ion-toolbar {
+  --background: var(--ion-color-light);
+  --border-color: var(--ion-color-medium);
+  border-top: 1px solid var(--border-color);
+}

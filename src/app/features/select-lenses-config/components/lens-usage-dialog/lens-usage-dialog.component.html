@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Uso de Lente' : 'Nuevo Uso de Lente' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="onCancel()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="image-upload-container">
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Vista previa de la imagen">
+        <ion-button fill="clear" class="remove-image" (click)="removeImage()">
+          <ion-icon name="close"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="upload-area" *ngIf="!imagePreview">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none">
+        <ion-button fill="outline" (click)="fileInput.click()">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Seleccionar imagen
+        </ion-button>
+      </div>
+    </div>
+
+    <app-ui-input
+      label="Nombre *"
+      placeholder="Ingrese el nombre"
+      formControlName="title"
+      [control]="$any(form.get('title'))"
+      [errorMessage]="getFieldErrorMessage('title')">
+    </app-ui-input>
+
+    <div class="ui-textarea-wrapper">
+      <label class="ui-input-label">Descripción</label>
+      <ion-textarea 
+        formControlName="description"
+        placeholder="Ingrese la descripción"
+        rows="3"
+        class="ui-textarea">
+      </ion-textarea>
+    </div>
+
+    <app-ui-input
+      label="Orden *"
+      type="number"
+      placeholder="0"
+      formControlName="sort"
+      [control]="$any(form.get('sort'))"
+      [errorMessage]="getFieldErrorMessage('sort')">
+    </app-ui-input>
+
+    <div class="ui-select-wrapper">
+      <label class="ui-input-label">Tipos de Lentes *</label>
+      <ion-select 
+        formControlName="lens_types"
+        placeholder="Selecciona tipos de lentes"
+        multiple="true"
+        interface="popover"
+        class="ui-select"
+        [class.ion-invalid]="form.get('lens_types')?.invalid && form.get('lens_types')?.touched">
+        @for (type of lensTypes; track type.id) {
+          <ion-select-option [value]="type.id">{{type.name}}</ion-select-option>
+        }
+      </ion-select>
+      @if (getFieldErrorMessage('lens_types')) {
+        <ion-note class="ui-input-error">{{ getFieldErrorMessage('lens_types') }}</ion-note>
+      }
+    </div>
+
+    <ion-item>
+      <ion-checkbox formControlName="has_distance_config" slot="start"></ion-checkbox>
+      <ion-label>Configuración de distancia</ion-label>
+    </ion-item>
+
+    <ion-progress-bar *ngIf="isUploading" type="indeterminate"></ion-progress-bar>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <app-ui-button
+      type="submit"
+      variant="primary"
+      expand="block"
+      [disabled]="form.invalid || isUploading"
+      [loading]="isUploading"
+      [icon]="isEditMode ? 'checkmark' : 'add'"
+      (click)="onSubmit()"
+      class="submit-button">
+      {{ isEditMode ? 'Actualizar Uso de Lente' : 'Crear Uso de Lente' }}
+    </app-ui-button>
+  </ion-toolbar>
+</ion-footer> 
