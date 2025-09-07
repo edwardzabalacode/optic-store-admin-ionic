@@ -1,0 +1,134 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Modelo Virtual</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="dismiss()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="virtual-model-content">
+  <div class="content-container">
+    
+    <!-- Centered Content -->
+    <div class="main-content">
+      <!-- Transformation Example -->
+      <div class="transformation-section">
+        <div class="image-transformation">
+          <!-- Before Image -->
+          <div class="before-image">
+            <img src="/assets/a (788)-Photoroom.jpg" alt="Producto original">
+          </div>
+          
+          <!-- Arrow -->
+          <div class="arrow-container">
+            <div class="arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          
+          <!-- After Image -->
+          <div class="after-image">
+            <img src="/assets/6156ce90-cf96-4f41-b38e-2ec048d2ae71.png" alt="Modelo virtual">
+          </div>
+        </div>
+        
+        <!-- Description -->
+        <div class="description">
+          <h2>Visualice su producto en un maniquí</h2>
+          <p>realista y vea su producto cómo vive</p>
+        </div>
+      </div>
+
+      <!-- Add Photo Section -->
+      <div class="add-photo-section">
+        @if (!selectedImageUrl) {
+          <ion-button 
+            fill="solid" 
+            expand="block" 
+            size="large"
+            (click)="addPhoto()"
+            class="add-photo-button">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Añade tu foto
+          </ion-button>
+        }
+        
+        @if (selectedImageUrl) {
+          <div class="selected-image-container">
+            <div class="selected-image">
+              <img [src]="selectedImageUrl" alt="Imagen seleccionada">
+              <div class="image-overlay">
+                <ion-button fill="clear" size="small" (click)="addPhoto()">
+                  <ion-icon name="camera" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+            
+            <ion-button 
+              fill="solid" 
+              expand="block" 
+              size="large"
+              (click)="processWithAI()"
+              [disabled]="isProcessing"
+              class="process-button">
+              @if (isProcessing) {
+                <ion-spinner name="crescent" slot="start"></ion-spinner>
+                Procesando...
+              } @else {
+                <ion-icon name="sparkles" slot="start"></ion-icon>
+                Procesar con IA
+              }
+            </ion-button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Bottom Options -->
+    <div class="bottom-options">
+      <div class="option-item">
+        <div class="option-avatar">
+          <img src="/assets/6156ce90-cf96-4f41-b38e-2ec048d2ae71.png" alt="Monica">
+        </div>
+        <div class="option-text">
+          <span class="option-label">Seleccionar... </span>
+          <span class="option-name">Monica</span>
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
+      </div>
+      
+      <div class="option-item" (click)="toggleSizeOptions()">
+        <div class="option-text">
+          <span class="option-label">Tamaño </span>
+          <span class="option-name">Portrait (...)</span>
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Size Options (shown when toggled) -->
+      <div class="size-options" [class.visible]="showSizeOptions">
+        <div class="size-option" [class.selected]="selectedSize === 'square'" (click)="selectSize('square')">
+          <span class="size-label">Cuadrado</span>
+          <div class="size-icon square"></div>
+        </div>
+        
+        <div class="size-option selected" [class.selected]="selectedSize === 'portrait'" (click)="selectSize('portrait')">
+          <ion-icon name="checkmark" class="check-icon"></ion-icon>
+          <span class="size-label">Portrait (2:3)</span>
+          <div class="size-icon portrait"></div>
+        </div>
+        
+        <div class="size-option" [class.selected]="selectedSize === 'landscape'" (click)="selectSize('landscape')">
+          <ion-icon name="add" class="add-icon"></ion-icon>
+          <span class="size-label">Landscape (3:2)</span>
+          <div class="size-icon landscape"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

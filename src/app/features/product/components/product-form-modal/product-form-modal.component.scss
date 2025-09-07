@@ -122,6 +122,20 @@ ion-popover {
   --placeholder-color: var(--ion-text-color-secondary);
   height: 48px;
   font-size: 16px;
+
+}
+
+.sc-ion-select-modal-ios {
+  .radio-group-wrapper {
+    ion-item {
+    --inner-padding-end: 0;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --border-width: 0 !important;
+    margin: 0 !important;
+  }
+  }
+  
 }
 
 .ui-select.ion-invalid {
@@ -143,3 +157,4 @@ ion-footer {
     --padding-end: 0;
   }
 }
+

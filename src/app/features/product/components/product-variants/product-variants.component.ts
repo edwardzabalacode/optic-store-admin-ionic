@@ -5,6 +5,8 @@ import { IonicModule, ActionSheetController, AlertController, ToastController } 
 import { ColorService } from '../../../../shared/services/color.service';
 import { Color } from '../../../../shared/models/color.interface';
 import { environment } from '../../../../../environments/environment';
+import { addIcons } from 'ionicons';
+import { add, colorPaletteOutline, trashOutline, chevronForward, camera, close, cameraOutline, images } from 'ionicons/icons';
 
 @Component({
   selector: 'app-product-variants',
@@ -27,6 +29,19 @@ export class ProductVariantsComponent implements OnInit {
   private actionSheetController = inject(ActionSheetController);
   private alertController = inject(AlertController);
   private toastController = inject(ToastController);
+
+  constructor() {
+    addIcons({
+      add,
+      colorPaletteOutline,
+      trashOutline,
+      chevronForward,
+      camera,
+      close,
+      cameraOutline,
+      images
+    });
+  }
 
   ngOnInit(): void {
     this.loadColors();
@@ -139,31 +154,42 @@ export class ProductVariantsComponent implements OnInit {
   }
 
   async showImageOptions(variantIndex: number): Promise<void> {
-    const actionSheet = await this.actionSheetController.create({
-      header: 'Agregar Imagen',
-      buttons: [
-        {
-          text: 'Tomar Foto',
-          icon: 'camera',
-          handler: () => {
-            this.capturePhoto(variantIndex);
+    console.log('showImageOptions called for variant:', variantIndex);
+    try {
+      const actionSheet = await this.actionSheetController.create({
+        header: 'Agregar Imagen',
+        buttons: [
+          {
+            text: 'Tomar Foto',
+            icon: 'camera',
+            handler: () => {
+              console.log('Camera option selected');
+              this.capturePhoto(variantIndex);
+              return true;
+            }
+          },
+          {
+            text: 'Seleccionar de Galería',
+            icon: 'images',
+            handler: () => {
+              console.log('Gallery option selected');
+              this.selectFromGallery(variantIndex);
+              return true;
+            }
+          },
+          {
+            text: 'Cancelar',
+            role: 'cancel'
           }
-        },
-        {
-          text: 'Seleccionar de Galería',
-          icon: 'images',
-          handler: () => {
-            this.selectFromGallery(variantIndex);
-          }
-        },
-        {
-          text: 'Cancelar',
-          role: 'cancel'
-        }
-      ]
-    });
+        ]
+      });
 
-    await actionSheet.present();
+      await actionSheet.present();
+      console.log('ActionSheet presented successfully');
+    } catch (error) {
+      console.error('Error showing image options:', error);
+      this.showToast('Error al mostrar opciones de imagen', 'danger');
+    }
   }
 
   private capturePhoto(variantIndex: number): void {
@@ -172,12 +198,22 @@ export class ProductVariantsComponent implements OnInit {
   }
 
   private selectFromGallery(variantIndex: number): void {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.multiple = true;
-    input.accept = 'image/*';
-    input.onchange = (event) => this.onFileSelected(event, variantIndex);
-    input.click();
+    console.log('selectFromGallery called for variant:', variantIndex);
+    try {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.multiple = true;
+      input.accept = 'image/*';
+      input.onchange = (event) => {
+        console.log('File input changed, files selected:', (event.target as HTMLInputElement).files?.length);
+        this.onFileSelected(event, variantIndex);
+      };
+      input.click();
+      console.log('File input dialog opened');
+    } catch (error) {
+      console.error('Error opening file selector:', error);
+      this.showToast('Error al abrir selector de archivos', 'danger');
+    }
   }
 
   onDragOver(event: DragEvent): void {

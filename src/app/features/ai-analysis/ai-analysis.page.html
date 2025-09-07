@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Herramientas IA
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" >
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Herramientas IA</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  
+  <div class="content-container" collapse="condense">
+   
+    <!-- Main AI Tools Section -->
+    <div class="section-divider">
+      <h2>Crear imágenes con IA</h2>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card" (click)="openTool('product-enhancer')">
+        <div class="tool-info">
+          <h3>Embellecedor de Producto</h3>
+        </div>
+        <div class="tool-image product-enhancer">
+          <ion-icon name="color-palette"></ion-icon>
+        </div>
+      </div>
+
+      <div class="tool-card" (click)="openTool('virtual-model')">
+        <div class="tool-info">
+          <h3>Modelo Virtual</h3>
+        </div>
+        <div class="tool-image virtual-model">
+          <ion-icon name="person"></ion-icon>
+        </div>
+      </div>
+
+      <div class="tool-card" (click)="openTool('product-staging')">
+        <div class="tool-info">
+          <h3>Puesta en Escena del Producto</h3>
+        </div>
+        <div class="tool-image product-staging">
+          <ion-icon name="camera"></ion-icon>
+        </div>
+      </div>
+
+      <div class="tool-card" (click)="openTool('product-description')">
+        <div class="tool-info">
+          <h3>Describe cualquier producto</h3>
+        </div>
+        <div class="tool-image product-description">
+          <ion-icon name="document-text"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

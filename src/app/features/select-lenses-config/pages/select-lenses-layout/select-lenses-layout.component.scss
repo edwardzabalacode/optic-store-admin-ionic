@@ -1,10 +1,52 @@
+// Header styling
+ion-header {
+  ion-toolbar {
+    --background: white;
+    --color: var(--ion-text-color);
+  }
+}
+
 ion-tabs {
-  margin-top: 56px;
+  margin-top: 46px;
+  
+  ion-tab-bar {
+    margin-top: 0;
+    padding-top: 0;
+  }
 }
 
 ion-tab-bar {
-  --background: var(--ion-color-light);
+  --background: white;
   --color: var(--ion-color-medium);
   --color-selected: var(--ion-color-primary);
   border-bottom: 1px solid var(--ion-color-light-shade);
+  position: relative;
+}
+
+ion-tab-button {
+  position: relative;
+  transition: all 0.3s ease;
+  
+  &.tab-selected {
+    /* Línea indicadora debajo del tab activo */
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 3px;
+      background: var(--ion-color-primary);
+      border-radius: 2px 2px 0 0;
+      transition: all 0.3s ease;
+    }
+    
+    /* Mejorar el color del tab seleccionado */
+    ion-icon,
+    ion-label {
+      color: var(--ion-color-primary) !important;
+      font-weight: 600;
+    }
+  }
 }

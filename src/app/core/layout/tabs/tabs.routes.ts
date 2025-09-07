@@ -7,17 +7,22 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
+        path: 'dashboard',
         loadComponent: () =>
           import('../../../features/dashboard/pages/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
       {
-        path: 'tab2',
+        path: 'products',
         loadComponent: () =>
           import('../../../features/product/pages/product-list/product-list.component').then((m) => m.ProductListComponent),
       },
       {
-        path: 'tab3',
+        path: 'ai-analysis',
+        loadComponent: () =>
+          import('../../../features/ai-analysis/ai-analysis.page').then((m) => m.AiAnalysisPage),
+      },
+      {
+        path: 'orders',
         loadComponent: () =>
           import('../../../features/order/pages/order-list/order-list.component').then((m) => m.OrderListComponent),
       },
@@ -27,7 +32,7 @@ export const routes: Routes = [
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/dashboard',
         pathMatch: 'full',
       },
     ],

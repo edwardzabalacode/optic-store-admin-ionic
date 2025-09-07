@@ -1,4 +1,4 @@
-/* Tabs Container with Pill Design */
+/* Tabs Container with Dark Floating Design */
 ion-tabs {
   position: relative;
 }
@@ -8,7 +8,7 @@ ion-tab-bar {
   --border: none;
   position: relative;
   margin: 12px;
-  background: var(--ion-item-background);
+  background: #2a2a2a;
   border-radius: 20px;
   padding: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -21,41 +21,48 @@ ion-tab-bar {
 ion-tab-button {
   --background: transparent;
   --background-focused: transparent;
-  --color: var(--ion-text-color);
-  --color-selected: var(--ion-color-primary-contrast);
-  border-radius: 16px;
-  margin: 2px;
+  --color: #888;
+  --color-selected: #888;
+  border-radius: 0;
+  margin: 0;
   position: relative;
   transition: all 0.3s ease;
-  min-height: 48px;
+  min-height: 60px;
   
   /* Remove default ripple effect */
   --ripple-color: transparent;
 }
 
 ion-tab-button.tab-selected {
-  --background: var(--ion-color-primary);
-  --color: var(--ion-color-primary-contrast);
-  transform: scale(1.02);
+  --background: transparent;
+  --color: #888;
 }
 
-ion-tab-button.tab-selected ion-icon,
+ion-tab-button.tab-selected ion-icon {
+  color: #FF6B35 !important;
+}
+
 ion-tab-button.tab-selected ion-label {
-  color: var(--ion-color-primary-contrast) !important;
+  color: #888 !important;
 }
 
 /* Icon and Label Styling */
 ion-tab-button ion-icon {
-  font-size: 20px;
-  margin-bottom: 2px;
+  font-size: 24px;
+  margin-bottom: 4px;
+  color: #888;
+  transition: color 0.3s ease;
 }
 
 ion-tab-button ion-label {
-  font-size: 12px;
-  font-weight: 500;
-  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 0;
+  color: #888;
+  text-transform: none;
 }
 
-ion-tab-button.tab-selected ion-label {
-  font-weight: 600;
+/* AI Tab Styling - Same as other tabs */
+ion-tab-button.ai-tab {
+  /* Uses same styling as other tabs - no special background or colors */
 }

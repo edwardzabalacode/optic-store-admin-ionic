@@ -2,9 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule, ModalController, AlertController, ToastController } from '@ionic/angular';
+import { IonIcon } from '@ionic/angular/standalone';
 import { ShippingMethod } from '../../../../shared/models/shipping-method.interface';
 import { ShippingMethodService } from '../../services/shipping-method.service';
 import { ShippingMethodDialogComponent } from '../../components/shipping-method-dialog/shipping-method-dialog.component';
+
+import { addIcons } from 'ionicons';
+import { add, addOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-shipping-method',
@@ -14,7 +18,8 @@ import { ShippingMethodDialogComponent } from '../../components/shipping-method-
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule
+    IonicModule,
+    IonIcon
   ]
 })
 export class ShippingMethodComponent implements OnInit {
@@ -30,7 +35,12 @@ export class ShippingMethodComponent implements OnInit {
     private modalController: ModalController,
     private alertController: AlertController,
     private toastController: ToastController
-  ) { }
+  ) {
+    addIcons({
+      add,
+      addOutline
+    });
+  }
 
   ngOnInit(): void {
     this.loadShippingMethods();

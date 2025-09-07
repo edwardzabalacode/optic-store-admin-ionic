@@ -119,18 +119,12 @@
               </div>
             </ion-label>
 
-            <!-- Action Buttons -->
-            <ion-buttons slot="end">
-              <ion-button fill="clear" (click)="editProduct(product); $event.stopPropagation()">
-                <ion-icon name="create-outline" slot="icon-only"></ion-icon>
-              </ion-button>
-            </ion-buttons>
           </ion-item>
 
           <!-- Sliding Options -->
           <ion-item-options side="end">
             <ion-item-option color="primary" (click)="editProduct(product)">
-              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+              <ion-icon name="add-outline" slot="icon-only"></ion-icon>
             </ion-item-option>
             <ion-item-option color="danger" (click)="deleteProduct(product)">
               <ion-icon name="trash-outline" slot="icon-only"></ion-icon>

@@ -6,7 +6,6 @@ import { firstValueFrom } from 'rxjs';
 import { addIcons } from 'ionicons';
 import { close, checkmark, add } from 'ionicons/icons';
 import { ProductVariantsComponent } from '../product-variants/product-variants.component';
-import { ImageUploadComponent } from '../image-upload/image-upload.component';
 import { UiInputComponent } from '../../../../shared/components/ui-input/ui-input.component';
 import { UiButtonComponent } from '../../../../shared/components/ui-button/ui-button.component';
 import { ProductService } from '../../../../shared/services/product.service';
@@ -36,7 +35,6 @@ import { GoodList } from '../../../../shared/models/good-list.interface';
     ReactiveFormsModule,
     IonicModule,
     ProductVariantsComponent,
-    ImageUploadComponent,
     UiInputComponent,
     UiButtonComponent
   ],
@@ -59,6 +57,7 @@ export class ProductFormModalComponent implements OnInit {
   genders: Gender[] = [];
   lensStyles: LensStyle[] = [];
   sizes: Size[] = [];
+
 
   constructor(
     private fb: FormBuilder,
@@ -211,14 +210,42 @@ export class ProductFormModalComponent implements OnInit {
       this.loading = true;
 
       try {
-        const productData = this.prepareProductData();
+        const formValue = this.productForm.value;
+        const variants = formValue.product_variants || [];
+
+        // 1. Prepare product data WITHOUT variants
+        const productData = await this.prepareProductDataWithUploads();
 
         let result;
         if (this.mode === 'edit' && this.product?.documentId) {
+          // Update existing product
           result = await firstValueFrom(this.productService.updateProduct(this.product.documentId, productData));
+          
+          // Update variants separately (like original project lines 424-463)
+          await this.processVariantsAfterProductUpdate(variants, this.product.documentId);
+          
           this.showToast('Producto actualizado correctamente', 'success');
         } else {
+          // 2. Create product first (like original project line 477)
           result = await firstValueFrom(this.productService.createProduct(productData));
+          
+          // Get product ID from response
+          let productId: string | number | undefined = undefined;
+          if (result.data && typeof result.data === 'object') {
+            if ('id' in result.data) {
+              productId = (result.data as any).id;
+            } else if (Array.isArray(result.data) && result.data[0]?.id) {
+              productId = result.data[0].id;
+            }
+          }
+
+          if (!productId) {
+            throw new Error('No se pudo obtener el ID del producto');
+          }
+
+          // 3. Create variants separately (like original project lines 512-529)
+          await this.processVariantsAfterProductCreation(variants, productId);
+          
           this.showToast('Producto creado correctamente', 'success');
         }
 
@@ -235,19 +262,108 @@ export class ProductFormModalComponent implements OnInit {
     }
   }
 
-  private prepareProductData(): any {
+  private async prepareProductDataWithUploads(): Promise<any> {
     const formValue = this.productForm.value;
-    return {
+    
+    // Prepare product data WITHOUT variants (like original project)
+    const productData = {
       ...formValue,
-      categories: formValue.categories?.map((id: any) => ({ id })),
-      lists: formValue.lists?.map((id: any) => ({ id })),
-      brand: formValue.brand ? { id: formValue.brand } : null,
-      shape: formValue.shape ? { id: formValue.shape } : null,
-      material: formValue.material ? { id: formValue.material } : null,
-      style: formValue.style ? { id: formValue.style } : null,
-      genders: formValue.genders?.map((id: any) => ({ id })),
-      sizes: formValue.sizes?.map((id: any) => ({ id }))
+      // Transform relations to simple IDs (like original project lines 384-392)
+      categories: formValue.categories?.map((id: any) => typeof id === 'object' ? id.id : id),
+      lists: formValue.lists?.map((id: any) => typeof id === 'object' ? id.id : id),
+      brand: typeof formValue.brand === 'object' ? formValue.brand?.id : formValue.brand,
+      shape: typeof formValue.shape === 'object' ? formValue.shape?.id : formValue.shape,
+      material: typeof formValue.material === 'object' ? formValue.material?.id : formValue.material,
+      style: typeof formValue.style === 'object' ? formValue.style?.id : formValue.style,
+      genders: formValue.genders?.map((id: any) => typeof id === 'object' ? id.id : id),
+      sizes: formValue.sizes?.map((id: any) => typeof id === 'object' ? id.id : id)
     };
+
+    // Remove variants from product data - we'll create them separately
+    delete productData.product_variants;
+    
+    return productData;
+  }
+
+  // Process variants after product creation (like original project lines 512-529)
+  private async processVariantsAfterProductCreation(variants: any[], productId: string | number): Promise<void> {
+    if (variants && Array.isArray(variants)) {
+      for (const variant of variants) {
+        if (!variant) continue;
+        
+        // Upload images and get IDs (like original project lines 515-523)
+        if (variant.images && Array.isArray(variant.images) && variant.images.length > 0) {
+          const newImages = variant.images.filter((img: any) => img.isLocal && img.file);
+          if (newImages.length > 0) {
+            variant.images = await this.uploadImagesAndGetIds(newImages);
+          } else {
+            variant.images = variant.images.map((img: any) => img.id);
+          }
+        }
+        
+        // Associate with product (like original project line 525)
+        variant.product = productId;
+        
+        // Transform colors to IDs (like original project line 527)
+        variant.colors = variant.colors?.map((id: any) => typeof id === 'object' ? id.id : id);
+        
+        // Create variant (like original project line 528)
+        await firstValueFrom(this.productService.createProductVariant(variant));
+      }
+    }
+  }
+
+  // Process variants after product update (like original project lines 424-463)
+  private async processVariantsAfterProductUpdate(variants: any[], productId: string): Promise<void> {
+    if (variants && Array.isArray(variants)) {
+      for (const variant of variants) {
+        if (!variant) continue;
+        
+        // Upload images and get IDs (like original project lines 428-443)
+        if (variant.images && Array.isArray(variant.images) && variant.images.length > 0) {
+          const newImages = variant.images.filter((img: any) => img.isLocal && img.file);
+          if (newImages.length > 0) {
+            const uploadedImageIds = await this.uploadImagesAndGetIds(newImages);
+            const existingImageIds = variant.images
+              .filter((img: any) => !img.isLocal && img.id)
+              .map((img: any) => img.id);
+            variant.images = [...existingImageIds, ...uploadedImageIds];
+          } else {
+            variant.images = variant.images.map((img: any) => img.id);
+          }
+        }
+        
+        // Associate with product (like original project line 446)
+        variant.product = productId;
+        
+        // Transform colors to IDs (like original project line 449)
+        variant.colors = variant.colors?.map((id: any) => typeof id === 'object' ? id.id : id);
+        
+        // Update or create variant (like original project lines 452-461)
+        if (variant.documentId) {
+          const variantToUpdate = { ...variant };
+          delete variantToUpdate.id;
+          delete variantToUpdate.documentId;
+          await firstValueFrom(this.productService.updateProductVariant(variant.documentId, variantToUpdate));
+        } else {
+          await firstValueFrom(this.productService.createProductVariant(variant));
+        }
+      }
+    }
+  }
+
+  // Upload images and get IDs (like original project lines 547-557)
+  private async uploadImagesAndGetIds(images: any[]): Promise<number[]> {
+    const ids: number[] = [];
+    for (const img of images) {
+      const formData = new FormData();
+      formData.append('files', img.file);
+      const response = await firstValueFrom(this.productService.uploadImage(formData));
+      if (response && response.length > 0) {
+        ids.push(response[0].id);
+      }
+    }
+    return ids;
   }
 
   private markAllFieldsAsTouched(): void {
@@ -314,12 +430,6 @@ export class ProductFormModalComponent implements OnInit {
     return this.productForm.get('discount_rate') as FormControl;
   }
 
-  onProductImagesSelected(images: { previewUrl: string; file: File }[]): void {
-    console.log('Product images selected:', images);
-    // Aquí puedes manejar las imágenes seleccionadas
-    // Por ejemplo, guardarlas en una propiedad del componente para enviarlas al servidor
-  }
-
   private generateSlug(text: string): string {
     return text
       .toLowerCase()
@@ -329,29 +439,6 @@ export class ProductFormModalComponent implements OnInit {
       .replace(/(^-|-$)/g, '');
   }
 
-  // Helper methods for categories
-  getCategoryName(categoryId: number): string {
-    const category = this.categories.find(c => c.id === categoryId);
-    return category ? category.title : '';
-  }
-
-  isCategorySelected(categoryId: number): boolean {
-    const selectedCategories = this.productForm.get('categories')?.value || [];
-    return selectedCategories.includes(categoryId);
-  }
-
-  toggleCategory(categoryId: number): void {
-    const selectedCategories = this.productForm.get('categories')?.value || [];
-    const index = selectedCategories.indexOf(categoryId);
-    
-    if (index > -1) {
-      selectedCategories.splice(index, 1);
-    } else {
-      selectedCategories.push(categoryId);
-    }
-    
-    this.productForm.get('categories')?.setValue([...selectedCategories]);
-  }
 
   getFieldErrorMessage(fieldName: string): string | undefined {
     const control = this.productForm.get(fieldName);
@@ -432,4 +519,5 @@ export class ProductFormModalComponent implements OnInit {
     });
     await toast.present();
   }
+
 }

@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Resultado IA</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="dismiss()">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="result-content">
+  <div class="content-container">
+    
+    <!-- Image Preview -->
+    <div class="preview-section">
+      <div class="image-preview">
+        <img [src]="processedImageUrl" alt="Imagen generada con IA">
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions-section">
+      <ion-button 
+        fill="solid" 
+        expand="block" 
+        size="large"
+        (click)="downloadImage()"
+        class="download-button">
+        <ion-icon name="download" slot="start"></ion-icon>
+        Descargar imagen
+      </ion-button>
+      
+      <ion-button 
+        fill="outline" 
+        expand="block" 
+        size="large"
+        (click)="shareImage()"
+        class="share-button">
+        <ion-icon name="share" slot="start"></ion-icon>
+        Compartir
+      </ion-button>
+    </div>
+    
+  </div>
+</ion-content>

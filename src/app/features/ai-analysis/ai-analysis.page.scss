@@ -1,0 +1,163 @@
+// Header Styling
+
+
+// Content Styling
+.ai-tools-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.content-container {
+  padding: 1.5rem;
+}
+
+// Header Section
+.header-section {
+  margin-bottom: 1.5rem;
+  
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ion-text-color);
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+    color: var(--ion-color-medium);
+    margin: 0.5rem 0 0 0;
+    font-weight: 500;
+  }
+}
+
+// Section Divider
+.section-divider {
+  margin: 2rem 0 1rem 0;
+  
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--ion-text-color);
+  }
+}
+
+// Tools Grid
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+// Tool Cards - Minimal Design like Image Reference
+.tool-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100px;
+  position: relative;
+  
+  &:hover {
+    background: #f8f8f8;
+  }
+  
+  .tool-info {
+    flex: 1;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    
+    h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ion-text-color);
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      max-height: 2.4em;
+    }
+  }
+  
+  .tool-image {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border-top-left-radius: 10px;
+    border-bottom-right-radius: 12px;
+    transform: rotate(10deg);
+    transform-origin: bottom right;
+    
+    ion-icon {
+      font-size: 32px;
+      color: white;
+      transform: rotate(-10deg);
+    }
+    
+    &.product-enhancer {
+      background: #D2B48C;
+    }
+    
+    &.virtual-model {
+      background: #4169E1;
+    }
+    
+    &.product-staging {
+      background: #228B22;
+    }
+    
+    &.product-description {
+      background: #FFB6C1;
+    }
+  }
+}
+
+// Responsive Design
+@media (min-width: 768px) {
+  .content-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  .tools-grid {
+    gap: 1rem;
+  }
+  
+  .tool-card {
+    min-height: 120px;
+    padding: 1.25rem;
+    
+    .tool-info h3 {
+      font-size: 0.9rem;
+    }
+    
+    .tool-image {
+      width: 59px;
+      height: 59px;
+      
+      ion-icon {
+        font-size: 34px;
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@ import { ApiResponse } from '../../../../shared/models/api-response.interface';
 import { environment } from '../../../../../environments/environment';
 import { ProductFormModalComponent } from '../../components/product-form-modal/product-form-modal.component';
 import { addIcons } from 'ionicons';
-import { add } from 'ionicons/icons';
+import { add, addOutline, cubeOutline, imageOutline, trashOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-product-list',
@@ -45,7 +45,13 @@ export class ProductListComponent implements OnInit {
     private toastController: ToastController,
     private modalController: ModalController
   ) {
-    addIcons({ add });
+    addIcons({ 
+      add,
+      addOutline,
+      cubeOutline,
+      imageOutline,
+      trashOutline
+    });
   }
 
   ngOnInit(): void {

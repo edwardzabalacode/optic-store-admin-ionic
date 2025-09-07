@@ -20,20 +20,21 @@
 }
 
 .metric-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
   margin: 0;
-  border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid var(--ion-border-color);
-  background: var(--ion-card-background);
-  transition: all 0.3s ease;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 120px;
+  position: relative;
+  transition: background-color 0.2s ease;
   
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
-  }
-  
-  ion-card-content {
-    padding: 20px;
+    background: #f8f8f8;
   }
 }
 
@@ -43,63 +44,71 @@
   align-items: center;
 }
 
-.metric-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
 .metric-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 55px;
+  height: 55px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  border-top-left-radius: 10px;
+  border-bottom-right-radius: 12px;
+  transform: rotate(10deg);
+  transform-origin: bottom right;
   
   ion-icon {
-    font-size: 24px;
+    font-size: 32px;
     color: white;
+    transform: rotate(-10deg);
   }
   
   &.orders-icon {
-    background: linear-gradient(135deg, #FF6B35, #ff7a49);
+    background: #FF6B35;
   }
   
   &.orders-monthly-icon {
-    background: linear-gradient(135deg, #10B981, #28c494);
+    background: #10B981;
   }
   
   &.revenue-icon {
-    background: linear-gradient(135deg, #3B82F6, #60A5FA);
+    background: #3B82F6;
   }
   
   &.revenue-monthly-icon {
-    background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+    background: #8B5CF6;
   }
   
   &.users-icon {
-    background: linear-gradient(135deg, #F59E0B, #FBBF24);
+    background: #F59E0B;
   }
   
   &.users-monthly-icon {
-    background: linear-gradient(135deg, #EF4444, #F87171);
+    background: #EF4444;
   }
 }
 
 .metric-info {
   flex: 1;
-  min-width: 0;
+  width: 100%;
+  margin-bottom: 0.75rem;
 }
 
 .metric-title {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ion-text-color-secondary);
-  margin: 0 0 4px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ion-text-color);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-height: 2.4em;
 }
 
 .metric-value {
@@ -140,22 +149,16 @@
   }
   
   .metric-card {
-    ion-card-content {
-      padding: 16px;
-    }
-  }
-  
-  .metric-header {
-    gap: 12px;
+    min-height: 100px;
+    padding: 0.875rem;
   }
   
   .metric-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 50px;
+    height: 50px;
     
     ion-icon {
-      font-size: 20px;
+      font-size: 28px;
     }
   }
   
@@ -164,13 +167,15 @@
   }
 }
 
-// Loading skeleton animations
-.loading-card .metric-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+.skeleton-icon {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  transform: rotate(10deg);
+  transform-origin: bottom right;
 }
 
+// Loading skeleton animations
 ion-skeleton-text {
   --border-radius: 8px;
 }

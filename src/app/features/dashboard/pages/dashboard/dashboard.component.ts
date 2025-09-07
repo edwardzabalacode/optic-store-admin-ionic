@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../services/dashboard.service';
 import { forkJoin } from 'rxjs';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardContent, IonGrid, IonRow, IonCol, IonIcon, IonSkeletonText } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonIcon, IonSkeletonText } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { statsChart, people, cash, bag, calendar, trendingUp } from 'ionicons/icons';
 
@@ -13,7 +13,7 @@ import { statsChart, people, cash, bag, calendar, trendingUp } from 'ionicons/ic
   styleUrls: ['./dashboard.component.scss'],
   imports: [
     CommonModule,
-    IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardContent, IonGrid, IonRow, IonCol, IonIcon, IonSkeletonText
+    IonHeader, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonIcon, IonSkeletonText
   ]
 })
 export class DashboardComponent implements OnInit {

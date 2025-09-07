@@ -22,7 +22,7 @@
     <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
       <!-- Basic Information Section -->
       <div class="form-section">
-        <ion-list-header>
+        <ion-list-header class="ion-no-padding mb-6">
           <ion-label>
             <h2>Información Básica</h2>
           </ion-label>
@@ -76,57 +76,34 @@
         </div>
       </div>
 
-      <!-- Images Section -->
-      <div class="form-section">
-        <ion-list-header>
-          <ion-label>
-            <h2>Imágenes del Producto</h2>
-          </ion-label>
-        </ion-list-header>
-
-        <app-image-upload 
-          [multiple]="true" 
-          [maxFileSize]="5000000"
-          (filesSelected)="onProductImagesSelected($event)">
-        </app-image-upload>
-      </div>
-
       <!-- Product Characteristics Section -->
       <div class="form-section">
-        <ion-list-header>
+        <ion-list-header class="ion-no-padding mb-6">
           <ion-label>
             <h2>Características</h2>
           </ion-label>
         </ion-list-header>
 
-        <ion-item button="true" id="categories-trigger">
-          <ion-label>Categorías</ion-label>
-          <ion-chip slot="end" *ngFor="let catId of productForm.get('categories')?.value" color="primary">
-            <ion-label>{{ getCategoryName(catId) }}</ion-label>
-          </ion-chip>
-          <ion-popover trigger="categories-trigger" [showBackdrop]="false">
-            <ng-template>
-              <ion-content>
-                <ion-list>
-                  <ion-item *ngFor="let category of categories">
-                    <ion-checkbox 
-                      [checked]="isCategorySelected(category.id)"
-                      (ionChange)="toggleCategory(category.id)">
-                    </ion-checkbox>
-                    <ion-label class="ion-margin-start">{{ category.title }}</ion-label>
-                  </ion-item>
-                </ion-list>
-              </ion-content>
-            </ng-template>
-          </ion-popover>
-        </ion-item>
+        <div class="ui-select-wrapper">
+          <label class="ui-input-label">Categorías</label>
+          <ion-select 
+            formControlName="categories"
+            placeholder="Seleccionar categorías"
+            multiple="true"
+            interface="modal"
+            class="ui-select">
+            <ion-select-option *ngFor="let category of categories" [value]="category.id">
+              {{ category.title }}
+            </ion-select-option>
+          </ion-select>
+        </div>
 
         <div class="ui-select-wrapper">
           <label class="ui-input-label">Marca *</label>
           <ion-select 
             formControlName="brand"
             placeholder="Seleccionar marca"
-            interface="popover"
+            interface="modal"
             class="ui-select"
             [class.ion-invalid]="productForm.get('brand')?.invalid && productForm.get('brand')?.touched">
             <ion-select-option *ngFor="let brand of brands" [value]="brand.id">
@@ -143,7 +120,7 @@
           <ion-select 
             formControlName="shape"
             placeholder="Seleccionar forma"
-            interface="popover"
+            interface="modal"
             class="ui-select"
             [class.ion-invalid]="productForm.get('shape')?.invalid && productForm.get('shape')?.touched">
             <ion-select-option *ngFor="let shape of shapes" [value]="shape.id">
@@ -160,7 +137,7 @@
           <ion-select 
             formControlName="material"
             placeholder="Seleccionar material"
-            interface="popover"
+            interface="modal"
             class="ui-select"
             [class.ion-invalid]="productForm.get('material')?.invalid && productForm.get('material')?.touched">
             <ion-select-option *ngFor="let material of materials" [value]="material.id">
@@ -178,7 +155,7 @@
             formControlName="genders"
             placeholder="Seleccionar géneros"
             multiple="true"
-            interface="popover"
+            interface="modal"
             class="ui-select"
             [class.ion-invalid]="productForm.get('genders')?.invalid && productForm.get('genders')?.touched">
             <ion-select-option *ngFor="let gender of genders" [value]="gender.id">
@@ -195,7 +172,7 @@
           <ion-select 
             formControlName="style"
             placeholder="Seleccionar estilo"
-            interface="popover"
+            interface="modal"
             class="ui-select">
             <ion-select-option *ngFor="let style of lensStyles" [value]="style.id">
               {{ style.name }}
@@ -209,7 +186,7 @@
             formControlName="sizes"
             placeholder="Seleccionar tamaños"
             multiple="true"
-            interface="popover"
+            interface="modal"
             class="ui-select">
             <ion-select-option *ngFor="let size of sizes" [value]="size.id">
               {{ size.name }}
@@ -223,7 +200,7 @@
             formControlName="lists"
             placeholder="Seleccionar listas"
             multiple="true"
-            interface="popover"
+            interface="modal"
             class="ui-select">
             <ion-select-option *ngFor="let list of goodLists" [value]="list.id">
               {{ list.title }}
@@ -234,7 +211,7 @@
 
       <!-- Measurements Section -->
       <div class="form-section">
-        <ion-list-header>
+        <ion-list-header class="ion-no-padding mb-6">
           <ion-label>
             <h2>Medidas del Lente</h2>
           </ion-label>
@@ -288,7 +265,7 @@
 
       <!-- Configuration Section -->
       <div class="form-section">
-        <ion-list-header>
+        <ion-list-header class="ion-no-padding mb-6">
           <ion-label>
             <h2>Configuración</h2>
           </ion-label>

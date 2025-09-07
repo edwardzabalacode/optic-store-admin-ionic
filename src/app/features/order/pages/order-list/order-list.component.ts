@@ -7,7 +7,7 @@ import { OrderService } from '../../services/order.service';
 import { Order } from '../../../../shared/models/order.interface';
 import { ApiResponse } from '../../../../shared/models/api-response.interface';
 import { addIcons } from 'ionicons';
-import { receipt, filter } from 'ionicons/icons';
+import { receipt, receiptOutline, filter } from 'ionicons/icons';
 
 @Component({
   selector: 'app-order-list',
@@ -42,7 +42,7 @@ export class OrderListComponent implements OnInit {
     private toastController: ToastController,
     private actionSheetController: ActionSheetController
   ) {
-    addIcons({ receipt, filter });
+    addIcons({ receipt, receiptOutline, filter });
   }
 
   ngOnInit(): void {
