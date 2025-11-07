@@ -1,0 +1,370 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e5]:
+    - generic [ref=e8]:
+      - banner [ref=e9]
+      - main [ref=e15]:
+        - generic [ref=e17]:
+          - generic [ref=e18]:
+            - search [ref=e19]:
+              - generic [ref=e20]:
+                - searchbox [ref=e21]
+                - img:
+                  - generic:
+                    - img
+            - button [ref=e23] [cursor=pointer]:
+              - generic [ref=e24] [cursor=pointer]:
+                - img:
+                  - generic:
+                    - img
+          - tablist [ref=e26]:
+            - generic [ref=e27] [cursor=pointer]:
+              - tab [selected]:
+                - generic:
+                  - generic: Todos
+            - generic [ref=e28] [cursor=pointer]:
+              - tab:
+                - generic:
+                  - generic: Activos
+            - generic [ref=e29] [cursor=pointer]:
+              - tab:
+                - generic:
+                  - generic: Inactivos
+          - list [ref=e30]:
+            - listitem [ref=e32]:
+              - button [ref=e33] [cursor=pointer]:
+                - img [ref=e35] [cursor=pointer]
+                - generic [ref=e38] [cursor=pointer]:
+                  - generic [ref=e39] [cursor=pointer]:
+                    - heading [level=2] [ref=e40] [cursor=pointer]: Product edicion
+                    - paragraph [ref=e41] [cursor=pointer]: Optic Style
+                  - generic [ref=e42] [cursor=pointer]:
+                    - generic [ref=e44] [cursor=pointer]: $70
+                    - generic [ref=e45] [cursor=pointer]:
+                      - generic [ref=e46] [cursor=pointer]: 2 variante(s)
+                      - generic [ref=e47] [cursor=pointer]: Activo
+            - listitem [ref=e49]:
+              - button [ref=e50] [cursor=pointer]:
+                - img [ref=e52] [cursor=pointer]
+                - generic [ref=e55] [cursor=pointer]:
+                  - generic [ref=e56] [cursor=pointer]:
+                    - heading [level=2] [ref=e57] [cursor=pointer]: Product 2
+                    - paragraph [ref=e58] [cursor=pointer]: Optic Style
+                  - generic [ref=e59] [cursor=pointer]:
+                    - generic [ref=e61] [cursor=pointer]: $60
+                    - generic [ref=e62] [cursor=pointer]:
+                      - generic [ref=e63] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e64] [cursor=pointer]: Activo
+            - listitem [ref=e66]:
+              - button [ref=e67] [cursor=pointer]:
+                - img [ref=e69] [cursor=pointer]
+                - generic [ref=e72] [cursor=pointer]:
+                  - generic [ref=e73] [cursor=pointer]:
+                    - heading [level=2] [ref=e74] [cursor=pointer]: Product 3
+                    - paragraph [ref=e75] [cursor=pointer]: Optic Style
+                  - generic [ref=e76] [cursor=pointer]:
+                    - generic [ref=e78] [cursor=pointer]: $120
+                    - generic [ref=e79] [cursor=pointer]:
+                      - generic [ref=e80] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e81] [cursor=pointer]: Activo
+            - listitem [ref=e83]:
+              - button [ref=e84] [cursor=pointer]:
+                - img [ref=e86] [cursor=pointer]
+                - generic [ref=e89] [cursor=pointer]:
+                  - generic [ref=e90] [cursor=pointer]:
+                    - heading [level=2] [ref=e91] [cursor=pointer]: Product 4
+                    - paragraph [ref=e92] [cursor=pointer]: Optic Style
+                  - generic [ref=e93] [cursor=pointer]:
+                    - generic [ref=e95] [cursor=pointer]: $169.99
+                    - generic [ref=e96] [cursor=pointer]:
+                      - generic [ref=e97] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e98] [cursor=pointer]: Activo
+            - listitem [ref=e100]:
+              - button [ref=e101] [cursor=pointer]:
+                - img [ref=e103] [cursor=pointer]
+                - generic [ref=e106] [cursor=pointer]:
+                  - generic [ref=e107] [cursor=pointer]:
+                    - heading [level=2] [ref=e108] [cursor=pointer]: Product 5
+                    - paragraph [ref=e109] [cursor=pointer]: Optic Style
+                  - generic [ref=e110] [cursor=pointer]:
+                    - generic [ref=e112] [cursor=pointer]: $125
+                    - generic [ref=e113] [cursor=pointer]:
+                      - generic [ref=e114] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e115] [cursor=pointer]: Activo
+            - listitem [ref=e117]:
+              - button [ref=e118] [cursor=pointer]:
+                - img [ref=e120] [cursor=pointer]
+                - generic [ref=e123] [cursor=pointer]:
+                  - generic [ref=e124] [cursor=pointer]:
+                    - heading [level=2] [ref=e125] [cursor=pointer]: Product 6
+                    - paragraph [ref=e126] [cursor=pointer]: Optic Style
+                  - generic [ref=e127] [cursor=pointer]:
+                    - generic [ref=e128] [cursor=pointer]:
+                      - generic [ref=e129] [cursor=pointer]: $147
+                      - generic [ref=e130] [cursor=pointer]: "-20%"
+                    - generic [ref=e131] [cursor=pointer]:
+                      - generic [ref=e132] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e133] [cursor=pointer]: Activo
+            - listitem [ref=e135]:
+              - button [ref=e136] [cursor=pointer]:
+                - img [ref=e138] [cursor=pointer]
+                - generic [ref=e141] [cursor=pointer]:
+                  - generic [ref=e142] [cursor=pointer]:
+                    - heading [level=2] [ref=e143] [cursor=pointer]: Product 7
+                    - paragraph [ref=e144] [cursor=pointer]: Optic Style
+                  - generic [ref=e145] [cursor=pointer]:
+                    - generic [ref=e146] [cursor=pointer]:
+                      - generic [ref=e147] [cursor=pointer]: $89
+                      - generic [ref=e148] [cursor=pointer]: "-30%"
+                    - generic [ref=e149] [cursor=pointer]:
+                      - generic [ref=e150] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e151] [cursor=pointer]: Activo
+            - listitem [ref=e153]:
+              - button [ref=e154] [cursor=pointer]:
+                - img [ref=e156] [cursor=pointer]
+                - generic [ref=e159] [cursor=pointer]:
+                  - generic [ref=e160] [cursor=pointer]:
+                    - heading [level=2] [ref=e161] [cursor=pointer]: Product 8
+                    - paragraph [ref=e162] [cursor=pointer]: Optic Style
+                  - generic [ref=e163] [cursor=pointer]:
+                    - generic [ref=e165] [cursor=pointer]: $99
+                    - generic [ref=e166] [cursor=pointer]:
+                      - generic [ref=e167] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e168] [cursor=pointer]: Activo
+            - listitem [ref=e170]:
+              - button [ref=e171] [cursor=pointer]:
+                - img [ref=e173] [cursor=pointer]
+                - generic [ref=e176] [cursor=pointer]:
+                  - generic [ref=e177] [cursor=pointer]:
+                    - heading [level=2] [ref=e178] [cursor=pointer]: Product 9
+                    - paragraph [ref=e179] [cursor=pointer]: Optic Style
+                  - generic [ref=e180] [cursor=pointer]:
+                    - generic [ref=e182] [cursor=pointer]: $100
+                    - generic [ref=e183] [cursor=pointer]:
+                      - generic [ref=e184] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e185] [cursor=pointer]: Activo
+            - listitem [ref=e187]:
+              - button [ref=e188] [cursor=pointer]:
+                - img [ref=e190] [cursor=pointer]
+                - generic [ref=e193] [cursor=pointer]:
+                  - generic [ref=e194] [cursor=pointer]:
+                    - heading [level=2] [ref=e195] [cursor=pointer]: Esto es una prueba
+                    - paragraph [ref=e196] [cursor=pointer]: Optic Style
+                  - generic [ref=e197] [cursor=pointer]:
+                    - generic [ref=e199] [cursor=pointer]: $20
+                    - generic [ref=e200] [cursor=pointer]:
+                      - generic [ref=e201] [cursor=pointer]: 1 variante(s)
+                      - generic [ref=e202] [cursor=pointer]: Activo
+    - tablist [ref=e203]:
+      - tab [ref=e205] [cursor=pointer]:
+        - generic [ref=e206] [cursor=pointer]:
+          - img [ref=e207] [cursor=pointer]:
+            - img [ref=e209] [cursor=pointer]
+          - generic [ref=e211] [cursor=pointer]: Dashboard
+      - tab [ref=e213] [cursor=pointer]:
+        - generic [ref=e214] [cursor=pointer]:
+          - img [ref=e215] [cursor=pointer]:
+            - img [ref=e217] [cursor=pointer]
+          - generic [ref=e219] [cursor=pointer]: IA
+      - tab [selected] [ref=e221] [cursor=pointer]:
+        - generic [ref=e222] [cursor=pointer]:
+          - img [ref=e223] [cursor=pointer]:
+            - img [ref=e225] [cursor=pointer]
+          - generic [ref=e227] [cursor=pointer]: Productos
+      - tab [ref=e229] [cursor=pointer]:
+        - generic [ref=e230] [cursor=pointer]:
+          - img [ref=e231] [cursor=pointer]:
+            - img [ref=e233] [cursor=pointer]
+          - generic [ref=e236] [cursor=pointer]: Órdenes
+      - tab [ref=e238] [cursor=pointer]:
+        - generic [ref=e239] [cursor=pointer]:
+          - img [ref=e240] [cursor=pointer]:
+            - img [ref=e242] [cursor=pointer]
+          - generic [ref=e244] [cursor=pointer]: Lentes
+  - dialog [ref=e247]:
+    - generic [ref=e248]:
+      - banner [ref=e249]:
+        - button [ref=e257] [cursor=pointer]:
+          - generic [ref=e258] [cursor=pointer]:
+            - img:
+              - generic:
+                - img
+      - generic [ref=e262]:
+        - generic [ref=e263]:
+          - heading [level=2] [ref=e267]: Información Básica
+          - generic [ref=e269]:
+            - generic [ref=e270]: Título *
+            - textbox [ref=e274]: Gafas de Sol Clásicas
+          - generic [ref=e276]:
+            - generic [ref=e277]: Slug *
+            - textbox [ref=e281]: gafas-de-sol-clasicas
+          - generic [ref=e283]:
+            - generic [ref=e284]: Precio *
+            - spinbutton [ref=e288]: "120"
+          - generic [ref=e290]:
+            - generic [ref=e291]: SKU *
+            - textbox [ref=e295]: GLASSES001
+          - generic [ref=e296]:
+            - generic [ref=e297]: Descripción *
+            - textbox [ref=e302]: Gafas de sol elegantes y funcionales para uso diario. Perfectas para cualquier ocasión.
+        - generic [ref=e303]:
+          - heading [level=2] [ref=e307]: Características
+          - generic [ref=e308]:
+            - generic [ref=e309]: Categorías
+            - generic [ref=e312] [cursor=pointer]:
+              - generic [ref=e313] [cursor=pointer]:
+                - generic [ref=e314] [cursor=pointer]: Seleccionar categorías
+                - button [ref=e315]
+              - img [ref=e316] [cursor=pointer]:
+                - img [ref=e318] [cursor=pointer]
+          - generic [ref=e320]:
+            - generic [ref=e321]: Marca *
+            - generic [ref=e324] [cursor=pointer]:
+              - generic [ref=e325] [cursor=pointer]:
+                - generic [ref=e326] [cursor=pointer]: Optic Style
+                - button [ref=e327]
+              - img [ref=e328] [cursor=pointer]:
+                - img [ref=e330] [cursor=pointer]
+          - generic [ref=e332]:
+            - generic [ref=e333]: Forma *
+            - generic [ref=e336] [cursor=pointer]:
+              - generic [ref=e337] [cursor=pointer]:
+                - generic [ref=e338] [cursor=pointer]: Cat Eye
+                - button [ref=e339]
+              - img [ref=e340] [cursor=pointer]:
+                - img [ref=e342] [cursor=pointer]
+          - generic [ref=e344]:
+            - generic [ref=e345]: Material *
+            - generic [ref=e348] [cursor=pointer]:
+              - generic [ref=e349] [cursor=pointer]:
+                - generic [ref=e350] [cursor=pointer]: Acetate
+                - button [ref=e351]
+              - img [ref=e352] [cursor=pointer]:
+                - img [ref=e354] [cursor=pointer]
+          - generic [ref=e356]:
+            - generic [ref=e357]: Géneros *
+            - generic [ref=e360] [cursor=pointer]:
+              - generic [ref=e361] [cursor=pointer]:
+                - generic [ref=e362] [cursor=pointer]: Seleccionar géneros
+                - button [expanded] [ref=e363]
+              - img [ref=e364] [cursor=pointer]:
+                - img [ref=e366] [cursor=pointer]
+          - generic [ref=e370]:
+            - generic [ref=e371]: Estilo de Lente
+            - generic [ref=e374] [cursor=pointer]:
+              - generic [ref=e375] [cursor=pointer]:
+                - generic [ref=e376] [cursor=pointer]: Seleccionar estilo
+                - button [ref=e377]
+              - img [ref=e378] [cursor=pointer]:
+                - img [ref=e380] [cursor=pointer]
+          - generic [ref=e382]:
+            - generic [ref=e383]: Tamaños
+            - generic [ref=e386] [cursor=pointer]:
+              - generic [ref=e387] [cursor=pointer]:
+                - generic [ref=e388] [cursor=pointer]: Seleccionar tamaños
+                - button [ref=e389]
+              - img [ref=e390] [cursor=pointer]:
+                - img [ref=e392] [cursor=pointer]
+          - generic [ref=e394]:
+            - generic [ref=e395]: Good Lists
+            - generic [ref=e398] [cursor=pointer]:
+              - generic [ref=e399] [cursor=pointer]:
+                - generic [ref=e400] [cursor=pointer]: Seleccionar listas
+                - button [ref=e401]
+              - img [ref=e402] [cursor=pointer]:
+                - img [ref=e404] [cursor=pointer]
+        - generic [ref=e406]:
+          - heading [level=2] [ref=e410]: Medidas del Lente
+          - generic [ref=e412]:
+            - generic [ref=e413]: Tamaño Frontal
+            - spinbutton [ref=e417]
+          - generic [ref=e419]:
+            - generic [ref=e420]: Tamaño de la Varilla
+            - spinbutton [ref=e424]
+          - generic [ref=e426]:
+            - generic [ref=e427]: Ancho del Lente
+            - spinbutton [ref=e431]
+          - generic [ref=e433]:
+            - generic [ref=e434]: Alto del Lente
+            - spinbutton [ref=e438]
+          - generic [ref=e440]:
+            - generic [ref=e441]: Tamaño del Puente
+            - spinbutton [ref=e445]
+        - generic [ref=e446]:
+          - heading [level=2] [ref=e450]: Configuración
+          - generic [ref=e454] [cursor=pointer]:
+            - checkbox [checked] [ref=e455] [cursor=pointer]:
+              - img [ref=e458] [cursor=pointer]
+            - generic [ref=e460] [cursor=pointer]: Producto Activo
+          - generic [ref=e464] [cursor=pointer]:
+            - checkbox [ref=e465] [cursor=pointer]:
+              - img [ref=e468] [cursor=pointer]
+            - generic [ref=e470] [cursor=pointer]: Producto Destacado
+          - generic [ref=e474] [cursor=pointer]:
+            - checkbox [ref=e475] [cursor=pointer]:
+              - img [ref=e478] [cursor=pointer]
+            - generic [ref=e480] [cursor=pointer]: Tiene Descuento
+        - generic [ref=e482]:
+          - generic [ref=e484]:
+            - heading [level=2] [ref=e486]: Variantes del Producto
+            - button [ref=e488] [cursor=pointer]:
+              - generic [ref=e489] [cursor=pointer]:
+                - img:
+                  - generic:
+                    - img
+          - generic [ref=e490]:
+            - heading [level=2] [ref=e492]:
+              - generic [ref=e493]:
+                - generic [ref=e494]: Variante 1
+                - button [ref=e496] [cursor=pointer]:
+                  - generic [ref=e497] [cursor=pointer]:
+                    - img:
+                      - generic:
+                        - img
+            - generic [ref=e498]:
+              - button [ref=e500] [cursor=pointer]:
+                - generic [ref=e503] [cursor=pointer]:
+                  - heading [level=3] [ref=e504] [cursor=pointer]: Colores
+                  - paragraph [ref=e505] [cursor=pointer]: Ningún color seleccionado
+              - generic [ref=e506]:
+                - generic [ref=e509]:
+                  - heading [level=3] [ref=e512]: Imágenes
+                  - button [ref=e514] [cursor=pointer]:
+                    - generic [ref=e515] [cursor=pointer]:
+                      - img:
+                        - generic:
+                          - img
+                - generic [ref=e517] [cursor=pointer]:
+                  - img [ref=e518] [cursor=pointer]:
+                    - img [ref=e520] [cursor=pointer]
+                  - generic [ref=e524] [cursor=pointer]: Agregar imagen
+      - contentinfo [ref=e525]:
+        - generic [ref=e529]:
+          - generic:
+            - button [disabled]:
+              - generic:
+                - img:
+                  - generic:
+                    - img
+  - dialog [ref=e532]:
+    - generic [ref=e533]:
+      - banner [ref=e534]:
+        - button "Close" [ref=e539] [cursor=pointer]:
+          - generic [ref=e540] [cursor=pointer]:
+            - generic: Close
+      - list [ref=e544]:
+        - listitem [ref=e545] [cursor=pointer]:
+          - checkbox "Men" [ref=e549] [cursor=pointer]:
+            - generic [ref=e550] [cursor=pointer]:
+              - generic [ref=e551] [cursor=pointer]:
+                - generic: Men
+              - img [ref=e553] [cursor=pointer]
+        - listitem [ref=e555] [cursor=pointer]:
+          - checkbox "Women" [ref=e559] [cursor=pointer]:
+            - generic [ref=e560] [cursor=pointer]:
+              - generic [ref=e561] [cursor=pointer]:
+                - generic: Women
+              - img [ref=e563] [cursor=pointer]
+```

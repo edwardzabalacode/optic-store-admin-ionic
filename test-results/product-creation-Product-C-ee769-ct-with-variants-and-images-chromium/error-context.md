@@ -1,0 +1,216 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e5]:
+    - generic [ref=e8]:
+      - banner [ref=e9]:
+        - generic [ref=e14]:
+          - generic: Lista de Productos
+      - main [ref=e15]:
+        - generic [ref=e17]:
+          - generic:
+            - generic [ref=e18]:
+              - search [ref=e19]:
+                - generic [ref=e20]:
+                  - searchbox "search text" [ref=e21]
+                  - img:
+                    - generic:
+                      - img
+              - button [ref=e23] [cursor=pointer]:
+                - generic [ref=e24] [cursor=pointer]:
+                  - generic:
+                    - img:
+                      - generic:
+                        - img
+            - tablist [ref=e26]:
+              - generic:
+                - generic [ref=e27] [cursor=pointer]:
+                  - tab "Todos" [selected]:
+                    - generic:
+                      - generic:
+                        - generic: Todos
+                - generic [ref=e28] [cursor=pointer]:
+                  - tab "Activos":
+                    - generic:
+                      - generic:
+                        - generic: Activos
+                - generic [ref=e29] [cursor=pointer]:
+                  - tab "Inactivos":
+                    - generic:
+                      - generic:
+                        - generic: Inactivos
+            - list [ref=e30]:
+              - listitem [ref=e32]:
+                - button "Product edicion Product edicion Optic Style $70 2 variante(s) Activo" [ref=e33] [cursor=pointer]:
+                  - img "Product edicion" [ref=e35] [cursor=pointer]
+                  - generic [ref=e38] [cursor=pointer]:
+                    - generic [ref=e39] [cursor=pointer]:
+                      - heading "Product edicion" [level=2] [ref=e40] [cursor=pointer]
+                      - paragraph [ref=e41] [cursor=pointer]: Optic Style
+                    - generic [ref=e42] [cursor=pointer]:
+                      - generic [ref=e44] [cursor=pointer]: $70
+                      - generic [ref=e45] [cursor=pointer]:
+                        - generic [ref=e46] [cursor=pointer]: 2 variante(s)
+                        - generic [ref=e47] [cursor=pointer]: Activo
+              - listitem [ref=e49]:
+                - button "Product 2 Product 2 Optic Style $60 1 variante(s) Activo" [ref=e50] [cursor=pointer]:
+                  - img "Product 2" [ref=e52] [cursor=pointer]
+                  - generic [ref=e55] [cursor=pointer]:
+                    - generic [ref=e56] [cursor=pointer]:
+                      - heading "Product 2" [level=2] [ref=e57] [cursor=pointer]
+                      - paragraph [ref=e58] [cursor=pointer]: Optic Style
+                    - generic [ref=e59] [cursor=pointer]:
+                      - generic [ref=e61] [cursor=pointer]: $60
+                      - generic [ref=e62] [cursor=pointer]:
+                        - generic [ref=e63] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e64] [cursor=pointer]: Activo
+              - listitem [ref=e66]:
+                - button "Product 3 Product 3 Optic Style $120 1 variante(s) Activo" [ref=e67] [cursor=pointer]:
+                  - img "Product 3" [ref=e69] [cursor=pointer]
+                  - generic [ref=e72] [cursor=pointer]:
+                    - generic [ref=e73] [cursor=pointer]:
+                      - heading "Product 3" [level=2] [ref=e74] [cursor=pointer]
+                      - paragraph [ref=e75] [cursor=pointer]: Optic Style
+                    - generic [ref=e76] [cursor=pointer]:
+                      - generic [ref=e78] [cursor=pointer]: $120
+                      - generic [ref=e79] [cursor=pointer]:
+                        - generic [ref=e80] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e81] [cursor=pointer]: Activo
+              - listitem [ref=e83]:
+                - button "Product 4 Product 4 Optic Style $169.99 1 variante(s) Activo" [ref=e84] [cursor=pointer]:
+                  - img "Product 4" [ref=e86] [cursor=pointer]
+                  - generic [ref=e89] [cursor=pointer]:
+                    - generic [ref=e90] [cursor=pointer]:
+                      - heading "Product 4" [level=2] [ref=e91] [cursor=pointer]
+                      - paragraph [ref=e92] [cursor=pointer]: Optic Style
+                    - generic [ref=e93] [cursor=pointer]:
+                      - generic [ref=e95] [cursor=pointer]: $169.99
+                      - generic [ref=e96] [cursor=pointer]:
+                        - generic [ref=e97] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e98] [cursor=pointer]: Activo
+              - listitem [ref=e100]:
+                - button "Product 5 Product 5 Optic Style $125 1 variante(s) Activo" [ref=e101] [cursor=pointer]:
+                  - img "Product 5" [ref=e103] [cursor=pointer]
+                  - generic [ref=e106] [cursor=pointer]:
+                    - generic [ref=e107] [cursor=pointer]:
+                      - heading "Product 5" [level=2] [ref=e108] [cursor=pointer]
+                      - paragraph [ref=e109] [cursor=pointer]: Optic Style
+                    - generic [ref=e110] [cursor=pointer]:
+                      - generic [ref=e112] [cursor=pointer]: $125
+                      - generic [ref=e113] [cursor=pointer]:
+                        - generic [ref=e114] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e115] [cursor=pointer]: Activo
+              - listitem [ref=e117]:
+                - button "Product 6 Product 6 Optic Style $147 -20% 1 variante(s) Activo" [ref=e118] [cursor=pointer]:
+                  - img "Product 6" [ref=e120] [cursor=pointer]
+                  - generic [ref=e123] [cursor=pointer]:
+                    - generic [ref=e124] [cursor=pointer]:
+                      - heading "Product 6" [level=2] [ref=e125] [cursor=pointer]
+                      - paragraph [ref=e126] [cursor=pointer]: Optic Style
+                    - generic [ref=e127] [cursor=pointer]:
+                      - generic [ref=e128] [cursor=pointer]:
+                        - generic [ref=e129] [cursor=pointer]: $147
+                        - generic [ref=e130] [cursor=pointer]: "-20%"
+                      - generic [ref=e131] [cursor=pointer]:
+                        - generic [ref=e132] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e133] [cursor=pointer]: Activo
+              - listitem [ref=e135]:
+                - button "Product 7 Product 7 Optic Style $89 -30% 1 variante(s) Activo" [ref=e136] [cursor=pointer]:
+                  - img "Product 7" [ref=e138] [cursor=pointer]
+                  - generic [ref=e141] [cursor=pointer]:
+                    - generic [ref=e142] [cursor=pointer]:
+                      - heading "Product 7" [level=2] [ref=e143] [cursor=pointer]
+                      - paragraph [ref=e144] [cursor=pointer]: Optic Style
+                    - generic [ref=e145] [cursor=pointer]:
+                      - generic [ref=e146] [cursor=pointer]:
+                        - generic [ref=e147] [cursor=pointer]: $89
+                        - generic [ref=e148] [cursor=pointer]: "-30%"
+                      - generic [ref=e149] [cursor=pointer]:
+                        - generic [ref=e150] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e151] [cursor=pointer]: Activo
+              - listitem [ref=e153]:
+                - button "Product 8 Product 8 Optic Style $99 1 variante(s) Activo" [ref=e154] [cursor=pointer]:
+                  - img "Product 8" [ref=e156] [cursor=pointer]
+                  - generic [ref=e159] [cursor=pointer]:
+                    - generic [ref=e160] [cursor=pointer]:
+                      - heading "Product 8" [level=2] [ref=e161] [cursor=pointer]
+                      - paragraph [ref=e162] [cursor=pointer]: Optic Style
+                    - generic [ref=e163] [cursor=pointer]:
+                      - generic [ref=e165] [cursor=pointer]: $99
+                      - generic [ref=e166] [cursor=pointer]:
+                        - generic [ref=e167] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e168] [cursor=pointer]: Activo
+              - listitem [ref=e170]:
+                - button "Product 9 Product 9 Optic Style $100 1 variante(s) Activo" [ref=e171] [cursor=pointer]:
+                  - img "Product 9" [ref=e173] [cursor=pointer]
+                  - generic [ref=e176] [cursor=pointer]:
+                    - generic [ref=e177] [cursor=pointer]:
+                      - heading "Product 9" [level=2] [ref=e178] [cursor=pointer]
+                      - paragraph [ref=e179] [cursor=pointer]: Optic Style
+                    - generic [ref=e180] [cursor=pointer]:
+                      - generic [ref=e182] [cursor=pointer]: $100
+                      - generic [ref=e183] [cursor=pointer]:
+                        - generic [ref=e184] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e185] [cursor=pointer]: Activo
+              - listitem [ref=e187]:
+                - button "Esto es una prueba Esto es una prueba Optic Style $20 1 variante(s) Activo" [ref=e188] [cursor=pointer]:
+                  - img "Esto es una prueba" [ref=e190] [cursor=pointer]
+                  - generic [ref=e193] [cursor=pointer]:
+                    - generic [ref=e194] [cursor=pointer]:
+                      - heading "Esto es una prueba" [level=2] [ref=e195] [cursor=pointer]
+                      - paragraph [ref=e196] [cursor=pointer]: Optic Style
+                    - generic [ref=e197] [cursor=pointer]:
+                      - generic [ref=e199] [cursor=pointer]: $20
+                      - generic [ref=e200] [cursor=pointer]:
+                        - generic [ref=e201] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e202] [cursor=pointer]: Activo
+              - listitem [ref=e204]:
+                - button "Gafas de Sol Clásicas Gafas de Sol Clásicas Optic Style $120 1 variante(s) Activo" [ref=e205] [cursor=pointer]:
+                  - img "Gafas de Sol Clásicas" [ref=e207] [cursor=pointer]
+                  - generic [ref=e210] [cursor=pointer]:
+                    - generic [ref=e211] [cursor=pointer]:
+                      - heading "Gafas de Sol Clásicas" [level=2] [ref=e212] [cursor=pointer]
+                      - paragraph [ref=e213] [cursor=pointer]: Optic Style
+                    - generic [ref=e214] [cursor=pointer]:
+                      - generic [ref=e216] [cursor=pointer]: $120
+                      - generic [ref=e217] [cursor=pointer]:
+                        - generic [ref=e218] [cursor=pointer]: 1 variante(s)
+                        - generic [ref=e219] [cursor=pointer]: Activo
+    - tablist [ref=e220]:
+      - generic:
+        - tab "Dashboard" [ref=e222] [cursor=pointer]:
+          - generic [ref=e223] [cursor=pointer]:
+            - generic:
+              - img [ref=e224] [cursor=pointer]:
+                - img [ref=e226] [cursor=pointer]
+              - generic [ref=e228] [cursor=pointer]: Dashboard
+        - tab "IA" [ref=e230] [cursor=pointer]:
+          - generic [ref=e231] [cursor=pointer]:
+            - generic:
+              - img [ref=e232] [cursor=pointer]:
+                - img [ref=e234] [cursor=pointer]
+              - generic [ref=e236] [cursor=pointer]: IA
+        - tab "Productos" [selected] [ref=e238] [cursor=pointer]:
+          - generic [ref=e239] [cursor=pointer]:
+            - generic:
+              - img [ref=e240] [cursor=pointer]:
+                - img [ref=e242] [cursor=pointer]
+              - generic [ref=e244] [cursor=pointer]: Productos
+        - tab "Órdenes" [ref=e246] [cursor=pointer]:
+          - generic [ref=e247] [cursor=pointer]:
+            - generic:
+              - img [ref=e248] [cursor=pointer]:
+                - img [ref=e250] [cursor=pointer]
+              - generic [ref=e253] [cursor=pointer]: Órdenes
+        - tab "Lentes" [ref=e255] [cursor=pointer]:
+          - generic [ref=e256] [cursor=pointer]:
+            - generic:
+              - img [ref=e257] [cursor=pointer]:
+                - img [ref=e259] [cursor=pointer]
+              - generic [ref=e261] [cursor=pointer]: Lentes
+  - status [ref=e264]:
+    - generic [ref=e265]: Producto creado correctamente
+  - status [ref=e268]:
+    - generic [ref=e269]: Producto creado correctamente
+```
