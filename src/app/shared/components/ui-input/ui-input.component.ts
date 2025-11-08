@@ -50,7 +50,7 @@ import { CommonModule } from '@angular/common';
     }
     
     .ui-input-field {
-      --background: var(--ion-item-background);
+      --background: #F9FAFB;
       --border-radius: 20px;
       --border-width: 1px;
       --border-color: var(--ion-border-color);

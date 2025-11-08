@@ -195,4 +195,69 @@ ion-modal::-webkit-scrollbar-thumb:hover,
   background: var(--scrollbar-thumb-hover-color);
 }
 
+/* Large Modal for Web - Centered */
+.large-modal {
+  --width: 90%;
+  --max-width: 1200px;
+  --height: 85vh;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  --background: #ffffff;
+
+  /* Force modal to center */
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.large-modal::part(backdrop) {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.large-modal .modal-wrapper {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.large-modal ion-content {
+  --padding-start: 24px;
+  --padding-end: 24px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --background: #ffffff;
+}
+
+.large-modal ion-footer {
+  padding: 16px 24px 24px 24px;
+  background: #ffffff;
+  border-radius: 0 0 16px 16px;
+}
+
+.large-modal ion-footer ion-toolbar {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --background: transparent;
+}
+
+/* Responsive adjustments for larger screens */
+@media (min-width: 768px) {
+  .large-modal {
+    --width: 85%;
+    --max-width: 1400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .large-modal {
+    --width: 80%;
+    --max-width: 1600px;
+  }
+}
+
 

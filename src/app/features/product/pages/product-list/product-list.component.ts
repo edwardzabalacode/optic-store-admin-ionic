@@ -158,7 +158,8 @@ export class ProductListComponent implements OnInit {
       componentProps: {
         product: product,
         mode: 'edit'
-      }
+      },
+      cssClass: 'large-modal'
     });
 
     await modal.present();
@@ -175,7 +176,8 @@ export class ProductListComponent implements OnInit {
       component: ProductFormModalComponent,
       componentProps: {
         mode: 'create'
-      }
+      },
+      cssClass: 'large-modal'
     });
 
     await modal.present();

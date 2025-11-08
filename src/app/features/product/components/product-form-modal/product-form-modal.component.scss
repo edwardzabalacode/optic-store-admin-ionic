@@ -24,10 +24,10 @@
 
 .form-section {
   margin-bottom: 1rem;
-  
+
   ion-list-header {
-    background: var(--ion-color-light);
-    
+    background: transparent;
+
     ion-label h2 {
       font-size: 1rem;
       font-weight: 600;
@@ -93,7 +93,7 @@ ion-popover {
 }
 
 .ui-textarea {
-  --background: var(--ion-item-background);
+  --background: #F9FAFB;
   --border-radius: 20px;
   --border-width: 1px;
   --border-color: var(--ion-border-color);
@@ -111,7 +111,7 @@ ion-popover {
 }
 
 .ui-select {
-  --background: var(--ion-item-background);
+  --background: #F9FAFB;
   --border-radius: 20px;
   --border-width: 1px;
   --border-color: var(--ion-border-color);
@@ -152,7 +152,7 @@ ion-popover {
 // Footer styling
 ion-footer {
   ion-toolbar {
-    --background: var(--ion-color-light-shade);
+    --background: transparent;
     --padding-start: 0;
     --padding-end: 0;
   }
