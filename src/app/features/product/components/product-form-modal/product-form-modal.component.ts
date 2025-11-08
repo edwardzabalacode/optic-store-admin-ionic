@@ -126,10 +126,6 @@ export class ProductFormModalComponent implements OnInit {
 
   private loadProductData(): void {
     if (this.product) {
-      console.log('🔍 DIAGNOSTICO - Product sizes:', this.product.sizes);
-      console.log('🔍 DIAGNOSTICO - Available sizes in form:', this.sizes);
-      console.log('🔍 DIAGNOSTICO - Product sizes mapped to IDs:', this.product.sizes?.map((s: any) => s.id));
-
       this.productForm.patchValue({
         title: this.product.title,
         slug: this.product.slug,
@@ -154,8 +150,6 @@ export class ProductFormModalComponent implements OnInit {
         lens_height: this.product.lens_height || '',
         bridge_size: this.product.bridge_size || ''
       });
-
-      console.log('🔍 DIAGNOSTICO - Form value after patchValue:', this.productForm.get('sizes')?.value);
 
       // Load product variants if they exist
       if (this.product.product_variants && this.product.product_variants.length > 0) {

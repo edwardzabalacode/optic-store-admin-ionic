@@ -5,11 +5,29 @@ ion-content {
   --background: transparent;
 }
 
+// Page Content Wrapper for Desktop Centering
+.page-content-wrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 992px) {
+  .page-content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+}
+
 // List with transparent background and proper spacing
 ion-list {
   --background: transparent;
   background: transparent;
   padding: 16px;
+
+  @media (min-width: 992px) {
+    padding: 16px 0;
+  }
 }
 
 
@@ -21,6 +39,10 @@ ion-list {
   gap: 12px;
   padding: 0 16px;
   margin-bottom: 16px;
+
+  @media (min-width: 992px) {
+    padding: 0;
+  }
 }
 
 // Search bar styling
@@ -66,7 +88,21 @@ ion-searchbar {
   flex-shrink: 0;
 }
 
+// Padding horizontal override for desktop
+.ion-padding-horizontal {
+  @media (min-width: 992px) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
 // Segment styling with CSS variables
+ion-segment {
+  @media (min-width: 992px) {
+    padding: 0;
+  }
+}
+
 ion-segment-button {
   --color: var(--ion-text-color);
   --color-checked: white !important;
@@ -228,6 +264,223 @@ ion-item {
 
   ion-button {
     --border-radius: 20px;
+  }
+}
+
+// ========================================
+// RESPONSIVE LAYOUT: Mobile vs Desktop
+// ========================================
+
+// Mobile View: Show list, hide table
+.mobile-view {
+  display: block;
+}
+
+.desktop-view {
+  display: none;
+}
+
+// Desktop View: Show table, hide list
+@media (min-width: 768px) {
+  .mobile-view {
+    display: none;
+  }
+
+  .desktop-view {
+    display: block;
+  }
+}
+
+// ========================================
+// DESKTOP TABLE STYLES
+// ========================================
+
+.table-container {
+  padding: 0;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-top: 8px;
+
+  thead {
+    tr {
+      th {
+        background: var(--ion-item-background);
+        color: var(--ion-text-color);
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 16px 20px;
+        text-align: left;
+        white-space: nowrap;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+        &:first-child {
+          border-radius: 12px 0 0 12px;
+          padding-left: 24px;
+        }
+
+        &:last-child {
+          border-radius: 0 12px 12px 0;
+          padding-right: 24px;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      background: var(--ion-item-background);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      td {
+        padding: 20px;
+        vertical-align: middle;
+        font-size: 0.9rem;
+
+        &:first-child {
+          border-radius: 12px 0 0 12px;
+          padding-left: 24px;
+        }
+
+        &:last-child {
+          border-radius: 0 12px 12px 0;
+          padding-right: 24px;
+        }
+      }
+    }
+  }
+}
+
+// Table cell specific styles
+.table-image {
+  width: 70px;
+
+  img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  .no-image {
+    width: 56px;
+    height: 56px;
+    background: var(--ion-color-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 1.5rem;
+      color: var(--ion-color-medium);
+    }
+  }
+}
+
+.table-title {
+  min-width: 200px;
+
+  .product-name {
+    font-weight: 600;
+    color: var(--ion-text-color);
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+  }
+
+  .badge-discount {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    background: var(--ion-color-danger);
+    padding: 3px 10px;
+    border-radius: 14px;
+    margin-top: 4px;
+    box-shadow: 0 2px 4px rgba(var(--ion-color-danger-rgb), 0.3);
+  }
+}
+
+.table-price {
+  font-weight: 800;
+  color: var(--ion-color-primary);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.table-sku {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  color: var(--ion-text-color-secondary);
+}
+
+.table-variants {
+  text-align: center;
+  color: var(--ion-text-color-secondary);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  &.active {
+    background: rgba(var(--ion-color-success-rgb), 0.15);
+    color: var(--ion-color-success);
+
+    &::before {
+      background: var(--ion-color-success);
+      box-shadow: 0 0 6px var(--ion-color-success);
+    }
+  }
+
+  &.inactive {
+    background: rgba(var(--ion-color-medium-rgb), 0.15);
+    color: var(--ion-color-medium);
+
+    &::before {
+      background: var(--ion-color-medium);
+    }
+  }
+}
+
+.table-actions {
+  white-space: nowrap;
+
+  ion-button {
+    margin: 0 2px;
   }
 }
 

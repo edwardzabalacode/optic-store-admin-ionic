@@ -279,4 +279,47 @@ ion-backdrop {
   }
 }
 
+/* ========================================
+   Desktop Layout Optimization
+   ======================================== */
+
+/* Breakpoint Configuration */
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);
+
+/* Max Width for Desktop Content */
+$content-max-width: 1400px;
+
+/* Center and constrain content on large screens */
+@media (min-width: 992px) {
+  /* Header and Footer alignment */
+  ion-header,
+  ion-footer {
+    display: flex;
+    justify-content: center;
+
+    ion-toolbar {
+      max-width: $content-max-width;
+      width: 100%;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+
+  /* Tab bar with moderate width, centered at bottom */
+  ion-tab-bar {
+    position: relative !important;
+    max-width: 900px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+}
+
 
