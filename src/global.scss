@@ -130,6 +130,69 @@ ion-button.social-button {
   --ion-tab-button-color-active: var(--ion-color-primary-contrast);
   --ion-tab-button-border-radius: 16px;
   --ion-tab-bar-border-radius: 20px;
+
+  /* Scrollbar Variables */
+  --scrollbar-width: 6px;
+  --scrollbar-thumb-color: rgba(107, 114, 128, 0.3);
+  --scrollbar-thumb-hover-color: rgba(107, 114, 128, 0.5);
+  --scrollbar-track-color: transparent;
+}
+
+/* Scrollbar Minimalista - WebKit (Chrome, Safari, Edge) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-color);
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover-color);
+}
+
+/* Scrollbar para elementos específicos de Ionic */
+ion-content::-webkit-scrollbar,
+ion-list::-webkit-scrollbar,
+ion-modal::-webkit-scrollbar,
+.inner-scroll::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+ion-content::-webkit-scrollbar-track,
+ion-list::-webkit-scrollbar-track,
+ion-modal::-webkit-scrollbar-track,
+.inner-scroll::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-color);
+}
+
+ion-content::-webkit-scrollbar-thumb,
+ion-list::-webkit-scrollbar-thumb,
+ion-modal::-webkit-scrollbar-thumb,
+.inner-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color);
+  border-radius: 10px;
+}
+
+ion-content::-webkit-scrollbar-thumb:hover,
+ion-list::-webkit-scrollbar-thumb:hover,
+ion-modal::-webkit-scrollbar-thumb:hover,
+.inner-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover-color);
 }
 
 

@@ -7,5 +7,9 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  constructor() {}
+  constructor() {
+    // Forzar el modo iOS en todos los dispositivos
+    document.documentElement.classList.add('ios');
+    document.documentElement.classList.remove('md');
+  }
 }
