@@ -213,6 +213,25 @@ ion-modal::-webkit-scrollbar-thumb:hover,
   background: rgba(0, 0, 0, 0.4);
 }
 
+/* Backdrop más oscuro para TODOS los modales y alerts secundarios */
+ion-modal,
+ion-alert,
+ion-action-sheet,
+ion-picker {
+  --backdrop-opacity: 0.75 !important;
+}
+
+/* Excepción: Modal principal más claro */
+.large-modal {
+  --backdrop-opacity: 0.4 !important;
+}
+
+/* Para elementos de backdrop directo en DOM */
+ion-backdrop {
+  --ion-backdrop-opacity: 0.75 !important;
+  opacity: 0.75 !important;
+}
+
 .large-modal .modal-wrapper {
   position: absolute !important;
   top: 50% !important;

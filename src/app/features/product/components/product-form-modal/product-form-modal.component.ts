@@ -77,10 +77,10 @@ export class ProductFormModalComponent implements OnInit {
     this.productForm = this.createForm();
   }
 
-  ngOnInit(): void {
-    this.loadRelationData();
+  async ngOnInit(): Promise<void> {
+    await this.loadRelationData();
     this.setupFormValueChanges();
-    
+
     if (this.mode === 'edit' && this.product) {
       this.loadProductData();
     }
@@ -126,6 +126,10 @@ export class ProductFormModalComponent implements OnInit {
 
   private loadProductData(): void {
     if (this.product) {
+      console.log('🔍 DIAGNOSTICO - Product sizes:', this.product.sizes);
+      console.log('🔍 DIAGNOSTICO - Available sizes in form:', this.sizes);
+      console.log('🔍 DIAGNOSTICO - Product sizes mapped to IDs:', this.product.sizes?.map((s: any) => s.id));
+
       this.productForm.patchValue({
         title: this.product.title,
         slug: this.product.slug,
@@ -150,6 +154,8 @@ export class ProductFormModalComponent implements OnInit {
         lens_height: this.product.lens_height || '',
         bridge_size: this.product.bridge_size || ''
       });
+
+      console.log('🔍 DIAGNOSTICO - Form value after patchValue:', this.productForm.get('sizes')?.value);
 
       // Load product variants if they exist
       if (this.product.product_variants && this.product.product_variants.length > 0) {
@@ -250,9 +256,34 @@ export class ProductFormModalComponent implements OnInit {
         }
 
         this.modalController.dismiss(result, 'success');
-      } catch (error) {
+      } catch (error: any) {
         console.error('Error saving product:', error);
-        this.showToast('Error al guardar el producto', 'danger');
+
+        // Obtener mensaje de error específico
+        let errorMessage = 'Error al guardar el producto';
+
+        if (error?.error?.message) {
+          errorMessage = error.error.message;
+        } else if (error?.error?.error?.message) {
+          errorMessage = error.error.error.message;
+        } else if (error?.message) {
+          errorMessage = error.message;
+        } else if (typeof error === 'string') {
+          errorMessage = error;
+        }
+
+        // Mensajes de error más específicos según el tipo
+        if (errorMessage.includes('duplicate') || errorMessage.includes('unique')) {
+          errorMessage = 'Ya existe un producto con este SKU o nombre';
+        } else if (errorMessage.includes('required')) {
+          errorMessage = 'Faltan campos obligatorios por completar';
+        } else if (errorMessage.includes('network') || errorMessage.includes('connection')) {
+          errorMessage = 'Error de conexión. Verifique su internet';
+        } else if (errorMessage.includes('unauthorized') || errorMessage.includes('403')) {
+          errorMessage = 'No tiene permisos para realizar esta acción';
+        }
+
+        this.showToast(errorMessage, 'danger');
       } finally {
         this.loading = false;
       }
