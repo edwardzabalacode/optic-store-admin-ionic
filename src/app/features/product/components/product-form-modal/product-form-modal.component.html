@@ -91,9 +91,7 @@
             formControlName="categories"
             placeholder="Seleccionar categorías"
             multiple="true"
-            interface="alert"
-            cancelText="Cerrar"
-            okText="Aceptar"
+            interface="modal"
             class="ui-select">
             <ion-select-option *ngFor="let category of categories" [value]="category.id">
               {{ category.title }}
@@ -106,9 +104,7 @@
           <ion-select
             formControlName="brand"
             placeholder="Seleccionar marca"
-            interface="alert"
-            cancelText="Cerrar"
-            okText="Aceptar"
+            interface="modal"
             class="ui-select"
             [class.ion-invalid]="productForm.get('brand')?.invalid && productForm.get('brand')?.touched">
             <ion-select-option *ngFor="let brand of brands" [value]="brand.id">
@@ -125,9 +121,7 @@
           <ion-select
             formControlName="shape"
             placeholder="Seleccionar forma"
-            interface="alert"
-            cancelText="Cerrar"
-            okText="Aceptar"
+            interface="modal"
             class="ui-select"
             [class.ion-invalid]="productForm.get('shape')?.invalid && productForm.get('shape')?.touched">
             <ion-select-option *ngFor="let shape of shapes" [value]="shape.id">

@@ -226,6 +226,110 @@ ion-picker {
   --backdrop-opacity: 0.4 !important;
 }
 
+/* Delete Confirmation Alert - Compact & Clean Style */
+.delete-confirm-alert {
+  --backdrop-opacity: 0.4 !important;
+
+  .alert-wrapper {
+    --min-width: 320px;
+    --max-width: 400px;
+    --width: 85%;
+    border-radius: 16px !important;
+    padding: 0 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+    background: var(--ion-item-background);
+  }
+
+  .alert-head {
+    padding: 20px 24px 12px 24px;
+    border-bottom: 1px solid var(--ion-border-color);
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ion-text-color) !important;
+      margin: 0;
+    }
+  }
+
+  .alert-message {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ion-text-color-secondary);
+    padding: 24px 24px 20px 24px;
+    background: var(--ion-item-background);
+  }
+
+  .alert-button-group {
+    padding: 12px 16px 16px 16px;
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    background: var(--ion-item-background);
+    border-top: 1px solid var(--ion-border-color);
+  }
+
+  .alert-button {
+    margin: 0 !important;
+    height: 40px !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    text-transform: none !important;
+    padding: 0 20px !important;
+    transition: all 0.2s ease !important;
+    min-width: 90px;
+  }
+
+  .alert-button-cancel {
+    background: transparent !important;
+    color: var(--ion-text-color) !important;
+    border: 1px solid var(--ion-border-color) !important;
+
+    &:hover {
+      background: var(--ion-color-light) !important;
+    }
+  }
+
+  .alert-button-delete {
+    background: var(--ion-color-danger) !important;
+    color: white !important;
+    border: none !important;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .alert-wrapper {
+      --min-width: 280px;
+      --max-width: 340px;
+    }
+
+    .alert-head h2 {
+      font-size: 1.05rem;
+    }
+
+    .alert-message {
+      font-size: 0.9rem;
+      padding: 16px 20px;
+    }
+
+    .alert-button-group {
+      padding: 10px 12px 12px 12px;
+      gap: 8px;
+    }
+
+    .alert-button {
+      height: 38px !important;
+      font-size: 0.85rem !important;
+      min-width: 80px;
+    }
+  }
+}
+
 /* Para elementos de backdrop directo en DOM */
 ion-backdrop {
   --ion-backdrop-opacity: 0.75 !important;

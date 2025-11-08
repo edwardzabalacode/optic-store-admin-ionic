@@ -210,14 +210,17 @@ export class ProductListComponent implements OnInit {
     const alert = await this.alertController.create({
       header: 'Confirmar eliminación',
       message: `¿Estás seguro de eliminar el producto "${product.title}"?`,
+      cssClass: 'delete-confirm-alert',
       buttons: [
         {
           text: 'Cancelar',
-          role: 'cancel'
+          role: 'cancel',
+          cssClass: 'alert-button-cancel'
         },
         {
           text: 'Eliminar',
           role: 'destructive',
+          cssClass: 'alert-button-delete',
           handler: () => {
             this.confirmDeleteProduct(product);
           }
@@ -275,7 +278,7 @@ export class ProductListComponent implements OnInit {
         return;
       }
 
-      const testProduct = {
+      const testProduct: any = {
         title: `TEST PRODUCTO DELETE ME ${Date.now()}`,
         slug: `test-producto-delete-me-${Date.now()}`,
         description: 'Este es un producto de prueba. Por favor elimínalo.',
