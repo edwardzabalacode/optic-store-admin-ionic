@@ -15,15 +15,24 @@
   <div class="page-content-wrapper">
     <!-- Search Bar with Add Button -->
     <div class="search-container">
-    <ion-searchbar 
+    <ion-searchbar
       [(ngModel)]="searchTerm"
       (ionInput)="onSearchChange($event)"
       placeholder="Buscar productos..."
       debounce="500">
     </ion-searchbar>
-    
-    <ion-button 
-      fill="solid" 
+
+    <!-- DEV: Test Product Button -->
+    <ion-button
+      fill="outline"
+      color="warning"
+      class="add-button"
+      (click)="createTestProduct()">
+      <ion-icon name="flask" slot="icon-only"></ion-icon>
+    </ion-button>
+
+    <ion-button
+      fill="solid"
       class="add-button"
       (click)="createProduct()">
       <ion-icon name="add" slot="icon-only"></ion-icon>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
@@ -8,8 +8,13 @@ import { Product } from '../../../../shared/models/product.interface';
 import { ApiResponse } from '../../../../shared/models/api-response.interface';
 import { environment } from '../../../../../environments/environment';
 import { ProductFormModalComponent } from '../../components/product-form-modal/product-form-modal.component';
+import { BrandService } from '../../../../shared/services/brand.service';
+import { ShapeService } from '../../../../shared/services/shape.service';
+import { MaterialService } from '../../../../shared/services/material.service';
+import { GenderService } from '../../../../shared/services/gender.service';
 import { addIcons } from 'ionicons';
-import { add, addOutline, cubeOutline, imageOutline, trashOutline } from 'ionicons/icons';
+import { add, addOutline, cubeOutline, imageOutline, trashOutline, flask } from 'ionicons/icons';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-product-list',
@@ -43,14 +48,20 @@ export class ProductListComponent implements OnInit {
     private router: Router,
     private alertController: AlertController,
     private toastController: ToastController,
-    private modalController: ModalController
+    private modalController: ModalController,
+    private cdr: ChangeDetectorRef,
+    private brandService: BrandService,
+    private shapeService: ShapeService,
+    private materialService: MaterialService,
+    private genderService: GenderService
   ) {
-    addIcons({ 
+    addIcons({
       add,
       addOutline,
       cubeOutline,
       imageOutline,
-      trashOutline
+      trashOutline,
+      flask
     });
   }
 
@@ -218,17 +229,84 @@ export class ProductListComponent implements OnInit {
   }
 
   private confirmDeleteProduct(product: Product): void {
+    console.log('🗑️ Eliminando producto:', product.documentId);
+    console.log('📊 Productos antes:', this.products.length);
+    console.log('📊 Filtrados antes:', this.filteredProducts.length);
+
     this.productService.deleteProduct(product.documentId).subscribe({
       next: () => {
-        this.products = this.products.filter(p => p.documentId !== product.documentId);
-        this.applyFilters();
+        // Crear nuevos arrays para forzar detección de cambios
+        this.products = [...this.products.filter(p => p.documentId !== product.documentId)];
+        this.filteredProducts = [...this.filteredProducts.filter(p => p.documentId !== product.documentId)];
+
+        // Actualizar contador total
+        this.totalItems = this.totalItems - 1;
+
+        console.log('✅ Productos después:', this.products.length);
+        console.log('✅ Filtrados después:', this.filteredProducts.length);
+
+        // Forzar detección de cambios
+        this.cdr.detectChanges();
+
         this.showToast('Producto eliminado correctamente', 'success');
       },
       error: (error: any) => {
-        console.error('Error deleting product:', error);
+        console.error('❌ Error deleting product:', error);
         this.showToast('Error al eliminar el producto', 'danger');
       }
     });
+  }
+
+  // DEV: Create test product
+  async createTestProduct(): Promise<void> {
+    try {
+      console.log('🧪 Creando producto de prueba...');
+
+      // Get first available options
+      const [brands, shapes, materials, genders] = await Promise.all([
+        firstValueFrom(this.brandService.getBrands()),
+        firstValueFrom(this.shapeService.getShapes()),
+        firstValueFrom(this.materialService.getMaterials()),
+        firstValueFrom(this.genderService.getGenders())
+      ]);
+
+      if (!brands.length || !shapes.length || !materials.length || !genders.length) {
+        this.showToast('No hay datos suficientes para crear producto de prueba', 'danger');
+        return;
+      }
+
+      const testProduct = {
+        title: `TEST PRODUCTO DELETE ME ${Date.now()}`,
+        slug: `test-producto-delete-me-${Date.now()}`,
+        description: 'Este es un producto de prueba. Por favor elimínalo.',
+        price: 99.99,
+        sku: `TEST-${Date.now()}`,
+        active: true,
+        highlight: false,
+        has_discount: false,
+        discount_rate: 0,
+        brand: brands[0].id,
+        shape: shapes[0].id,
+        material: materials[0].id,
+        genders: [genders[0].id],
+        categories: [],
+        lists: [],
+        sizes: []
+      };
+
+      console.log('📦 Datos del producto:', testProduct);
+
+      const result = await firstValueFrom(this.productService.createProduct(testProduct));
+
+      console.log('✅ Producto creado:', result);
+      this.showToast('Producto de prueba creado correctamente', 'success');
+
+      // Refresh the list
+      this.refreshProducts();
+    } catch (error: any) {
+      console.error('❌ Error creando producto de prueba:', error);
+      this.showToast('Error al crear producto de prueba: ' + (error.message || 'Error desconocido'), 'danger');
+    }
   }
 
   // Helper methods
