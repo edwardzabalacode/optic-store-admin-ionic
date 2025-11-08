@@ -19,17 +19,23 @@ import { CommonModule } from '@angular/common';
       @if (label) {
         <label class="ui-input-label">{{ label }}</label>
       }
-      <ion-input
-        [type]="type"
-        [placeholder]="placeholder"
-        [clearInput]="clearInput"
-        [value]="value"
-        (ionInput)="onInput($event)"
-        (ionBlur)="onBlur()"
-        (keydown.enter)="onEnter($event)"
-        [class.ion-invalid]="hasError"
-        class="ui-input-field">
-      </ion-input>
+      <div class="ui-input-container">
+        <ion-input
+          [type]="type"
+          [placeholder]="placeholder"
+          [clearInput]="clearInput"
+          [value]="value"
+          (ionInput)="onInput($event)"
+          (ionBlur)="onBlur()"
+          (keydown.enter)="onEnter($event)"
+          [class.ion-invalid]="hasError"
+          [class.has-suffix]="suffix"
+          class="ui-input-field">
+        </ion-input>
+        @if (suffix) {
+          <span class="ui-input-suffix">{{ suffix }}</span>
+        }
+      </div>
       @if (errorMessage && hasError) {
         <ion-note class="ui-input-error">{{ errorMessage }}</ion-note>
       }
@@ -39,7 +45,7 @@ import { CommonModule } from '@angular/common';
     .ui-input-wrapper {
       margin-bottom: 16px;
     }
-    
+
     .ui-input-label {
       display: block;
       color: var(--ion-text-color-secondary);
@@ -48,7 +54,12 @@ import { CommonModule } from '@angular/common';
       margin-bottom: 8px;
       margin-left: 4px;
     }
-    
+
+    .ui-input-container {
+      position: relative;
+      display: block;
+    }
+
     .ui-input-field {
       --background: #F9FAFB;
       --border-radius: 20px;
@@ -62,11 +73,27 @@ import { CommonModule } from '@angular/common';
       height: 48px;
       font-size: 16px;
     }
-    
+
+    .ui-input-field.has-suffix {
+      --padding-end: 50px;
+    }
+
+    .ui-input-suffix {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ion-text-color-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      pointer-events: none;
+      z-index: 10;
+    }
+
     .ui-input-field.ion-invalid {
       --border-color: var(--ion-color-danger);
     }
-    
+
     .ui-input-error {
       color: var(--ion-color-danger);
       font-size: 12px;
@@ -83,6 +110,7 @@ export class UiInputComponent implements ControlValueAccessor {
   @Input() errorMessage?: string;
   @Input() control?: FormControl;
   @Input() formatCurrency = false; // Nueva opción para formatear como moneda
+  @Input() suffix?: string; // Sufijo para mostrar (ej: "mm", "kg", etc.)
 
   value = '';
   private onChange = (value: string) => {};

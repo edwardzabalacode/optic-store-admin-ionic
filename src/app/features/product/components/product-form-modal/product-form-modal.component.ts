@@ -105,11 +105,11 @@ export class ProductFormModalComponent implements OnInit {
       material: [null, Validators.required],
       style: [null],
       sizes: [[]],
-      frontal_shape_size: ['', [Validators.pattern(/^[0-9]+$/)]],
-      rod_shape_size: ['', [Validators.pattern(/^[0-9]+$/)]],
-      lens_width: ['', [Validators.pattern(/^[0-9]+$/)]],
-      lens_height: ['', [Validators.pattern(/^[0-9]+$/)]],
-      bridge_size: ['', [Validators.pattern(/^[0-9]+$/)]],
+      frontal_shape_size: [''],
+      rod_shape_size: [''],
+      lens_width: [''],
+      lens_height: [''],
+      bridge_size: [''],
       product_variants: this.fb.array([])
     });
   }
