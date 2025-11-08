@@ -26,6 +26,7 @@ import { CommonModule } from '@angular/common';
         [value]="value"
         (ionInput)="onInput($event)"
         (ionBlur)="onBlur()"
+        (keydown.enter)="onEnter($event)"
         [class.ion-invalid]="hasError"
         class="ui-input-field">
       </ion-input>
@@ -81,6 +82,7 @@ export class UiInputComponent implements ControlValueAccessor {
   @Input() clearInput = false;
   @Input() errorMessage?: string;
   @Input() control?: FormControl;
+  @Input() formatCurrency = false; // Nueva opción para formatear como moneda
 
   value = '';
   private onChange = (value: string) => {};
@@ -100,10 +102,52 @@ export class UiInputComponent implements ControlValueAccessor {
 
   onBlur() {
     this.onTouched();
+    if (this.formatCurrency && this.value) {
+      this.formatAsCurrency();
+    }
+  }
+
+  onEnter(event: any) {
+    if (this.formatCurrency && this.value) {
+      this.formatAsCurrency();
+    }
+  }
+
+  private formatAsCurrency() {
+    // Eliminar cualquier formateo previo (comas)
+    let numericValue = this.value.toString().replace(/,/g, '');
+
+    // Convertir a número
+    const num = parseFloat(numericValue);
+
+    if (!isNaN(num)) {
+      // Formatear con 2 decimales y comas para los miles
+      const formatted = num.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      this.value = formatted;
+
+      // Actualizar el valor numérico en el FormControl (sin comas)
+      this.onChange(num.toString());
+    }
   }
 
   writeValue(value: string): void {
-    this.value = value || '';
+    if (value && this.formatCurrency) {
+      const num = parseFloat(value.toString().replace(/,/g, ''));
+      if (!isNaN(num)) {
+        this.value = num.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      } else {
+        this.value = value || '';
+      }
+    } else {
+      this.value = value || '';
+    }
   }
 
   registerOnChange(fn: (value: string) => void): void {

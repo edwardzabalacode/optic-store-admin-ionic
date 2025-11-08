@@ -46,10 +46,11 @@
 
         <app-ui-input
           label="Precio *"
-          type="number"
+          type="text"
           placeholder="0.00"
           formControlName="price"
           [control]="priceControl"
+          [formatCurrency]="true"
           [errorMessage]="getFieldErrorMessage('price')">
         </app-ui-input>
 
