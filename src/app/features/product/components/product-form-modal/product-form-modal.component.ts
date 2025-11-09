@@ -126,6 +126,20 @@ export class ProductFormModalComponent implements OnInit {
 
   private loadProductData(): void {
     if (this.product) {
+      // Debug: Log product data to see what's coming from backend
+      console.log('🔍 Product data:', this.product);
+      console.log('📏 Sizes:', this.product.sizes);
+
+      // Helper function to normalize IDs (convert to number if possible, otherwise keep as-is)
+      const normalizeId = (value: any): number | null => {
+        if (value === null || value === undefined) return null;
+        const numValue = typeof value === 'number' ? value : parseInt(value, 10);
+        return isNaN(numValue) ? null : numValue;
+      };
+
+      const sizesIds = this.product.sizes?.map((s: any) => normalizeId(s.id)).filter((id: any) => id !== null) || [];
+      console.log('📦 Sizes IDs to set:', sizesIds);
+
       this.productForm.patchValue({
         title: this.product.title,
         slug: this.product.slug,
@@ -136,14 +150,14 @@ export class ProductFormModalComponent implements OnInit {
         highlight: this.product.highlight,
         has_discount: this.product.has_discount,
         discount_rate: this.product.discount_rate || 0,
-        categories: this.product.categories?.map((c: any) => c.id) || [],
-        lists: this.product.lists?.map((l: any) => l.id) || [],
-        brand: this.product.brand?.id,
-        shape: this.product.shape?.id,
-        genders: this.product.genders?.map((g: any) => g.id) || [],
-        material: this.product.material?.id,
-        style: this.product.style?.id,
-        sizes: this.product.sizes?.map((s: any) => s.id) || [],
+        categories: this.product.categories?.map((c: any) => normalizeId(c.id)).filter((id: any) => id !== null) || [],
+        lists: this.product.lists?.map((l: any) => normalizeId(l.id)).filter((id: any) => id !== null) || [],
+        brand: normalizeId(this.product.brand?.id),
+        shape: normalizeId(this.product.shape?.id),
+        genders: this.product.genders?.map((g: any) => normalizeId(g.id)).filter((id: any) => id !== null) || [],
+        material: normalizeId(this.product.material?.id),
+        style: normalizeId(this.product.style?.id),
+        sizes: sizesIds,
         frontal_shape_size: this.product.frontal_shape_size || '',
         rod_shape_size: this.product.rod_shape_size || '',
         lens_width: this.product.lens_width || '',
@@ -158,12 +172,12 @@ export class ProductFormModalComponent implements OnInit {
         while (variantsArray.length !== 0) {
           variantsArray.removeAt(0);
         }
-        
+
         // Add product variants to the form
         this.product.product_variants.forEach((variant: any) => {
           const variantGroup = this.fb.group({
             id: [variant.id || null],
-            colors: [variant.colors?.map((c: any) => c.id) || []],
+            colors: [variant.colors?.map((c: any) => normalizeId(c.id)).filter((id: any) => id !== null) || []],
             images: this.fb.array(variant.images ? variant.images.map((img: any) => this.fb.control(img)) : []),
             documentId: [variant.documentId || null]
           });
@@ -196,6 +210,8 @@ export class ProductFormModalComponent implements OnInit {
       this.genders = genders || [];
       this.lensStyles = lensStyles || [];
       this.sizes = sizes || [];
+
+      console.log('📋 Available sizes from server:', this.sizes);
 
     } catch (error) {
       console.error('Error loading relation data:', error);
@@ -544,5 +560,16 @@ export class ProductFormModalComponent implements OnInit {
     });
     await toast.present();
   }
+
+  // Compare function for ion-select to handle both number and string IDs
+  compareWith = (o1: any, o2: any): boolean => {
+    if (o1 === null || o1 === undefined || o2 === null || o2 === undefined) {
+      return o1 === o2;
+    }
+    // Convert both to numbers for comparison
+    const v1 = typeof o1 === 'number' ? o1 : parseInt(o1, 10);
+    const v2 = typeof o2 === 'number' ? o2 : parseInt(o2, 10);
+    return v1 === v2;
+  };
 
 }

@@ -31,10 +31,11 @@ export class ProductService {
       'populate[8]': 'product_variants.images',
       'populate[9]': 'product_reviews',
       'populate[10]': 'images',
-      'populate[11]': 'lists'
+      'populate[11]': 'lists',
+      'populate[12]': 'sizes'
     };
     return from(this.authService.getAuthHeader()).pipe(
-      switchMap(headers => 
+      switchMap(headers =>
         this.http.get<ApiResponse<Product>>(this.apiUrl, {
           ...headers,
           params

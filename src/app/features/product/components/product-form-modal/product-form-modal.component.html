@@ -92,6 +92,7 @@
             placeholder="Seleccionar categorías"
             multiple="true"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select">
             <ion-select-option *ngFor="let category of categories" [value]="category.id">
               {{ category.title }}
@@ -105,6 +106,7 @@
             formControlName="brand"
             placeholder="Seleccionar marca"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select"
             [class.ion-invalid]="productForm.get('brand')?.invalid && productForm.get('brand')?.touched">
             <ion-select-option *ngFor="let brand of brands" [value]="brand.id">
@@ -122,6 +124,7 @@
             formControlName="shape"
             placeholder="Seleccionar forma"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select"
             [class.ion-invalid]="productForm.get('shape')?.invalid && productForm.get('shape')?.touched">
             <ion-select-option *ngFor="let shape of shapes" [value]="shape.id">
@@ -139,6 +142,7 @@
             formControlName="material"
             placeholder="Seleccionar material"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select"
             [class.ion-invalid]="productForm.get('material')?.invalid && productForm.get('material')?.touched">
             <ion-select-option *ngFor="let material of materials" [value]="material.id">
@@ -157,6 +161,7 @@
             placeholder="Seleccionar géneros"
             multiple="true"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select"
             [class.ion-invalid]="productForm.get('genders')?.invalid && productForm.get('genders')?.touched">
             <ion-select-option *ngFor="let gender of genders" [value]="gender.id">
@@ -174,6 +179,7 @@
             formControlName="style"
             placeholder="Seleccionar estilo"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select">
             <ion-select-option *ngFor="let style of lensStyles" [value]="style.id">
               {{ style.name }}
@@ -188,6 +194,7 @@
             placeholder="Seleccionar tamaños"
             multiple="true"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select">
             <ion-select-option *ngFor="let size of sizes" [value]="size.id">
               {{ size.name }}
@@ -197,11 +204,12 @@
 
         <div class="ui-select-wrapper">
           <label class="ui-input-label">Good Lists</label>
-          <ion-select 
+          <ion-select
             formControlName="lists"
             placeholder="Seleccionar listas"
             multiple="true"
             interface="modal"
+            [compareWith]="compareWith"
             class="ui-select">
             <ion-select-option *ngFor="let list of goodLists" [value]="list.id">
               {{ list.title }}
