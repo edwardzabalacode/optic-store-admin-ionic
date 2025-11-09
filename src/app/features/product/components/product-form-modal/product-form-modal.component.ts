@@ -126,10 +126,6 @@ export class ProductFormModalComponent implements OnInit {
 
   private loadProductData(): void {
     if (this.product) {
-      // Debug: Log product data to see what's coming from backend
-      console.log('🔍 Product data:', this.product);
-      console.log('📏 Sizes:', this.product.sizes);
-
       // Helper function to normalize IDs (convert to number if possible, otherwise keep as-is)
       const normalizeId = (value: any): number | null => {
         if (value === null || value === undefined) return null;
@@ -138,7 +134,6 @@ export class ProductFormModalComponent implements OnInit {
       };
 
       const sizesIds = this.product.sizes?.map((s: any) => normalizeId(s.id)).filter((id: any) => id !== null) || [];
-      console.log('📦 Sizes IDs to set:', sizesIds);
 
       this.productForm.patchValue({
         title: this.product.title,

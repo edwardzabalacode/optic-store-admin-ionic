@@ -303,8 +303,9 @@
         @if (productForm.get('has_discount')?.value) {
           <app-ui-input
             label="Porcentaje de Descuento"
-            type="number"
+            type="text"
             placeholder="0"
+            suffix="%"
             formControlName="discount_rate"
             [control]="discountRateControl"
             [errorMessage]="getFieldErrorMessage('discount_rate')">
