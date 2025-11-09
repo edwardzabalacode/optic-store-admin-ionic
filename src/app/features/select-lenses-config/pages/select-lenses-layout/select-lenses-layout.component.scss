@@ -1,52 +1,75 @@
-// Header styling
-ion-header {
-  ion-toolbar {
-    --background: white;
-    --color: var(--ion-text-color);
+// Content with transparent background
+ion-content {
+  --background: transparent;
+}
+
+// Tabs wrapper
+.tabs-wrapper {
+  padding: 0 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.tab-buttons {
+  background: white;
+  border-radius: 8px;
+  padding: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  width: 100%;
+
+  // Desktop/Tablet - centered and wider
+  @media (min-width: 768px) {
+    min-width: 70%;
+    max-width: 90%;
+    width: auto;
   }
 }
 
-ion-tabs {
-  margin-top: 46px;
-  
-  ion-tab-bar {
-    margin-top: 0;
-    padding-top: 0;
-  }
-}
+// Segment styling - more compact
+ion-segment {
+  --background: transparent;
+  display: flex;
+  width: 100%;
 
-ion-tab-bar {
-  --background: white;
-  --color: var(--ion-color-medium);
-  --color-selected: var(--ion-color-primary);
-  border-bottom: 1px solid var(--ion-color-light-shade);
-  position: relative;
-}
+  ion-segment-button {
+    --background: transparent;
+    --background-checked: var(--ion-color-primary);
+    --color: var(--ion-color-medium);
+    --color-checked: white;
+    --indicator-color: transparent;
+    --border-radius: 6px;
+    --padding-top: 6px;
+    --padding-bottom: 6px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    min-height: 36px;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+    flex: 1;
+    max-width: none;
 
-ion-tab-button {
-  position: relative;
-  transition: all 0.3s ease;
-  
-  &.tab-selected {
-    /* Línea indicadora debajo del tab activo */
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      height: 3px;
-      background: var(--ion-color-primary);
-      border-radius: 2px 2px 0 0;
-      transition: all 0.3s ease;
+    ion-icon {
+      font-size: 1rem;
+      margin-bottom: 1px;
     }
-    
-    /* Mejorar el color del tab seleccionado */
-    ion-icon,
+
     ion-label {
-      color: var(--ion-color-primary) !important;
-      font-weight: 600;
+      margin-top: 1px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    &.segment-button-checked {
+      ion-icon,
+      ion-label {
+        font-weight: 600;
+      }
     }
   }
+}
+
+// Content wrapper
+.content-wrapper {
+  height: 100%;
 }

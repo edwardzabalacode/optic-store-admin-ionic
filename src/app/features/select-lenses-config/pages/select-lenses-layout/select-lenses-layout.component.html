@@ -1,36 +1,50 @@
-<ion-header  no-border>
+<ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Configuración de Lentes</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-tabs>
-  <ion-tab-bar slot="top">
-    <ion-tab-button tab="lens-types" href="/tabs/select-lenses-config/lens-types">
-      <ion-icon name="glasses-outline"></ion-icon>
-      <ion-label>Tipos</ion-label>
-    </ion-tab-button>
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Configuración de Lentes</ion-title>
+    </ion-toolbar>
+  </ion-header>
 
-    <ion-tab-button tab="lens-usage" href="/tabs/select-lenses-config/lens-usage">
-      <ion-icon name="eye-outline"></ion-icon>
-      <ion-label>Uso</ion-label>
-    </ion-tab-button>
+  <!-- Tabs Navigation below title -->
+  <div class="tabs-wrapper">
+    <div class="tab-buttons">
+      <ion-segment [(ngModel)]="selectedTab" (ionChange)="onTabChange($event)">
+        <ion-segment-button value="lens-types">
+          <ion-icon name="glasses-outline"></ion-icon>
+          <ion-label>Tipos</ion-label>
+        </ion-segment-button>
 
-    <ion-tab-button tab="lens-distance" href="/tabs/select-lenses-config/lens-distance">
-      <ion-icon name="resize-outline"></ion-icon>
-      <ion-label>Distancia</ion-label>
-    </ion-tab-button>
+        <ion-segment-button value="lens-usage">
+          <ion-icon name="eye-outline"></ion-icon>
+          <ion-label>Uso</ion-label>
+        </ion-segment-button>
 
-    <ion-tab-button tab="lens-packages" href="/tabs/select-lenses-config/lens-packages">
-      <ion-icon name="cube-outline"></ion-icon>
-      <ion-label>Paquetes</ion-label>
-    </ion-tab-button>
+        <ion-segment-button value="lens-distance">
+          <ion-icon name="resize-outline"></ion-icon>
+          <ion-label>Distancia</ion-label>
+        </ion-segment-button>
 
-    <ion-tab-button tab="lens-options" href="/tabs/select-lenses-config/lens-options">
-      <ion-icon name="options-outline"></ion-icon>
-      <ion-label>Opciones</ion-label>
-    </ion-tab-button>
-  </ion-tab-bar>
-  
-  <router-outlet></router-outlet>
-</ion-tabs>
+        <ion-segment-button value="lens-packages">
+          <ion-icon name="cube-outline"></ion-icon>
+          <ion-label>Paquetes</ion-label>
+        </ion-segment-button>
+
+        <ion-segment-button value="lens-options">
+          <ion-icon name="options-outline"></ion-icon>
+          <ion-label>Opciones</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-wrapper">
+    <router-outlet></router-outlet>
+  </div>
+</ion-content>

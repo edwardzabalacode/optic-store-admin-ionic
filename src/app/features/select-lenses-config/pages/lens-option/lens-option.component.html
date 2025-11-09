@@ -3,29 +3,24 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- Page Title -->
-  <div class="page-title">
-    <h1>Opciones de Lentes</h1>
-  </div>
-
   <!-- Search Bar with Add Button and Reorder Toggle -->
   <div class="search-container">
-    <ion-searchbar 
+    <ion-searchbar
       [(ngModel)]="searchTerm"
       (ionInput)="onSearchInput($event)"
       placeholder="Buscar opciones de lentes...">
     </ion-searchbar>
-    
-    <ion-button 
-      fill="clear" 
+
+    <ion-button
+      fill="clear"
       class="reorder-button"
       [color]="reorderEnabled ? 'primary' : 'medium'"
       (click)="toggleReorder()">
       <ion-icon name="reorder-three" slot="icon-only"></ion-icon>
     </ion-button>
-    
-    <ion-button 
-      fill="solid" 
+
+    <ion-button
+      fill="solid"
       class="add-button"
       (click)="openModal()">
       <ion-icon name="add" slot="icon-only"></ion-icon>
@@ -65,8 +60,8 @@
       </ion-button>
     </div>
   } @else {
-    <!-- Lens Options List -->
-    <ion-list inset>
+    <!-- Mobile View: List -->
+    <ion-list class="mobile-view" inset>
       <ion-reorder-group [disabled]="!reorderEnabled" (ionItemReorder)="handleReorder($event)">
         @for (lensOption of filteredLensOptions; track lensOption.documentId) {
           <ion-item>
@@ -104,17 +99,105 @@
                 }
               </div>
             </ion-label>
-            
+
             @if (!reorderEnabled) {
               <ion-button fill="clear" slot="end" (click)="showActions(lensOption)">
                 <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
               </ion-button>
             }
-            
+
             <ion-reorder slot="end"></ion-reorder>
           </ion-item>
         }
       </ion-reorder-group>
     </ion-list>
+
+    <!-- Desktop View: Table -->
+    <div class="desktop-view">
+      <div class="table-container">
+        <table class="lens-table">
+          <thead>
+            <tr>
+              @if (reorderEnabled) {
+                <th>Orden</th>
+              }
+              <th>Icono</th>
+              <th>Título</th>
+              <th>Uso</th>
+              <th>Precio</th>
+              <th>Premium</th>
+              <th>Destacado</th>
+              <th>Descuento</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ion-reorder-group [disabled]="!reorderEnabled" (ionItemReorder)="handleReorder($event)">
+              @for (lensOption of filteredLensOptions; track lensOption.documentId) {
+                <tr>
+                  @if (reorderEnabled) {
+                    <td class="table-reorder">
+                      <ion-reorder></ion-reorder>
+                    </td>
+                  }
+
+                  <!-- Icon -->
+                  <td class="table-icon">
+                    <div class="lens-option-avatar">
+                      <ion-icon name="options-outline"></ion-icon>
+                    </div>
+                  </td>
+
+                  <!-- Title -->
+                  <td class="table-name">
+                    <div class="lens-name">{{ lensOption.title }}</div>
+                  </td>
+
+                  <!-- Use For -->
+                  <td class="table-use">
+                    {{ lensOption.use_for || '-' }}
+                  </td>
+
+                  <!-- Price -->
+                  <td class="table-price">
+                    {{ lensOption.price | currency }}
+                  </td>
+
+                  <!-- Premium -->
+                  <td class="table-premium">
+                    <span [class]="lensOption.premium ? 'badge-premium' : 'badge-standard'">
+                      {{ lensOption.premium ? 'Premium' : 'Estándar' }}
+                    </span>
+                  </td>
+
+                  <!-- Highlight -->
+                  <td class="table-highlight">
+                    <span [class]="lensOption.highlight ? 'badge-highlighted' : 'badge-normal'">
+                      {{ lensOption.highlight ? 'Sí' : 'No' }}
+                    </span>
+                  </td>
+
+                  <!-- Discount -->
+                  <td class="table-discount">
+                    @if (lensOption.has_discount && lensOption.discount_rate) {
+                      {{ lensOption.discount_rate }}%
+                    } @else {
+                      -
+                    }
+                  </td>
+
+                  <!-- Actions -->
+                  <td class="table-actions" (click)="$event.stopPropagation()">
+                    <ion-button fill="clear" size="small" (click)="showActions(lensOption)">
+                      <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+                    </ion-button>
+                  </td>
+                </tr>
+              }
+            </ion-reorder-group>
+          </tbody>
+        </table>
+      </div>
+    </div>
   }
 </ion-content>

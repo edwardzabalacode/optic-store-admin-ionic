@@ -5,8 +5,11 @@ import { LensTypeDialogComponent } from '../../components/lens-type-dialog/lens-
 import { ApiResponse } from '../../../../shared/models/api-response.interface';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { 
+import {
   IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
   IonItem,
   IonLabel,
   IonButton,
@@ -51,6 +54,9 @@ import {
     FormsModule,
     CurrencyPipe,
     IonContent,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
     IonItem,
     IonLabel,
     IonButton,
