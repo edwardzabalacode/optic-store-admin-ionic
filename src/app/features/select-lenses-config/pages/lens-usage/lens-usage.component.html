@@ -3,8 +3,9 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- Search Bar with Add Button and Reorder Toggle -->
-  <div class="search-container">
+  <div class="page-content-wrapper">
+    <!-- Search Bar with Add Button and Reorder Toggle -->
+    <div class="search-container">
     <ion-searchbar
       [(ngModel)]="searchTerm"
       (ionInput)="onSearchInput($event)"
@@ -108,13 +109,13 @@
           <thead>
             <tr>
               @if (reorderEnabled) {
-                <th>Orden</th>
+                <th class="text-center">Orden</th>
               }
               <th>Icono</th>
               <th>Título</th>
               <th>Descripción</th>
-              <th>Config. Distancia</th>
-              <th>Acciones</th>
+              <th class="text-center">Config. Distancia</th>
+              <th class="text-center">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -165,4 +166,5 @@
       </div>
     </div>
   }
+  </div>
 </ion-content>

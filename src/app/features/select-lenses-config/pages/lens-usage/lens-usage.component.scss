@@ -3,6 +3,49 @@ ion-content {
   --background: transparent;
 }
 
+// Override global styles - ion-header must cover full width
+ion-header {
+  @media (min-width: 992px) {
+    // Override global.scss that limits ion-header
+    display: block !important;
+    justify-content: unset !important;
+
+    ion-toolbar {
+      // Override global.scss max-width limitation
+      max-width: none !important;
+      width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+
+    ion-title {
+      // Center the title content with same width as page content
+      max-width: 1400px;
+      width: 100%;
+      padding-left: 24px;
+      padding-right: 24px;
+      margin: 0 auto;
+    }
+  }
+}
+
+// Page Content Wrapper for Desktop Centering
+.page-content-wrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 992px) {
+  .page-content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+}
+
 // Search bar and add button container
 .search-container {
   display: flex;
@@ -10,6 +53,10 @@ ion-content {
   gap: 14px;
   padding: 16px 16px;
   margin-bottom: 8px;
+
+  @media (min-width: 992px) {
+    padding: 0 0 8px 0;
+  }
 }
 
 // Search bar styling
@@ -180,6 +227,10 @@ ion-list {
   --background: transparent;
   background: transparent;
   padding: 16px;
+
+  @media (min-width: 992px) {
+    padding: 16px 0;
+  }
 }
 
 ion-item {
@@ -243,7 +294,7 @@ ion-item {
 // ========================================
 
 .table-container {
-  padding: 0 16px;
+  padding: 0;
   overflow-x: auto;
   margin: 0;
 }
@@ -253,6 +304,7 @@ ion-item {
   border-collapse: separate;
   border-spacing: 0 12px;
   margin-top: 12px;
+  margin-bottom: 12px;
 
   thead {
     tr {
@@ -263,7 +315,7 @@ ion-item {
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 1px;
-        padding: 14px 18px;
+        padding: 16px 18px 20px 18px;
         text-align: left;
         white-space: nowrap;
         border: none;
@@ -280,6 +332,9 @@ ion-item {
         &:last-child {
           border-radius: 0 14px 14px 0;
           padding-right: 28px;
+        }
+
+        &.text-center {
           text-align: center;
         }
       }

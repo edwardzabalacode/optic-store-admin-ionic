@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule, Router } from '@angular/router';
-import { IonicModule, ToastController, InfiniteScrollCustomEvent, ActionSheetController } from '@ionic/angular';
+import { RouterModule } from '@angular/router';
+import { IonicModule, ToastController, InfiniteScrollCustomEvent, ActionSheetController, ModalController } from '@ionic/angular';
 import { OrderService } from '../../services/order.service';
 import { Order } from '../../../../shared/models/order.interface';
 import { ApiResponse } from '../../../../shared/models/api-response.interface';
@@ -38,9 +38,9 @@ export class OrderListComponent implements OnInit {
 
   constructor(
     private orderService: OrderService,
-    private router: Router,
     private toastController: ToastController,
-    private actionSheetController: ActionSheetController
+    private actionSheetController: ActionSheetController,
+    private modalController: ModalController
   ) {
     addIcons({ receipt, receiptOutline, filter });
   }
@@ -89,8 +89,17 @@ export class OrderListComponent implements OnInit {
     this.applyFilters();
   }
 
-  onOrderClick(order: Order): void {
-    this.router.navigate(['/tabs/tab3', order.documentId]);
+  async onOrderClick(order: Order): Promise<void> {
+    const { OrderDetailComponent } = await import('../order-detail/order-detail.component');
+
+    const modal = await this.modalController.create({
+      component: OrderDetailComponent,
+      componentProps: {
+        orderId: order.id.toString()
+      }
+    });
+
+    await modal.present();
   }
 
   loadMoreOrders(event: InfiniteScrollCustomEvent): void {

@@ -260,6 +260,30 @@ export class ProductListComponent implements OnInit {
     });
   }
 
+  async toggleActive(product: Product, event: any): Promise<void> {
+    // Prevenir que se abra el modal de edición al hacer click en el toggle
+    event.stopPropagation();
+
+    const newActiveState = !product.active;
+    const statusText = newActiveState ? 'activo' : 'inactivo';
+
+    // Actualizar localmente primero para feedback inmediato
+    product.active = newActiveState;
+
+    // Actualizar en el backend
+    this.productService.updateProduct(product.documentId, { active: newActiveState }).subscribe({
+      next: () => {
+        this.showToast(`Producto marcado como ${statusText}`, 'success');
+      },
+      error: (error: any) => {
+        // Revertir el cambio local si falla el backend
+        product.active = !newActiveState;
+        console.error('❌ Error updating product status:', error);
+        this.showToast('Error al cambiar el estado del producto', 'danger');
+      }
+    });
+  }
+
   // DEV: Create test product
   async createTestProduct(): Promise<void> {
     try {

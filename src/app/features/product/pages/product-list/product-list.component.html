@@ -130,6 +130,14 @@
               </div>
             </ion-label>
 
+            <!-- Toggle Active/Inactive -->
+            <ion-toggle
+              slot="end"
+              [checked]="product.active"
+              (ionChange)="toggleActive(product, $event)"
+              class="status-toggle">
+            </ion-toggle>
+
           </ion-item>
 
           <!-- Sliding Options -->
@@ -198,10 +206,17 @@
                 <td class="table-variants">{{ product.variants_count }}</td>
 
                 <!-- Status -->
-                <td>
-                  <span class="status-badge" [class]="product.active ? 'active' : 'inactive'">
-                    {{ getStatusLabel(product.active) }}
-                  </span>
+                <td class="table-status" (click)="$event.stopPropagation()">
+                  <div class="status-toggle-container">
+                    <ion-toggle
+                      [checked]="product.active"
+                      (ionChange)="toggleActive(product, $event)"
+                      class="status-toggle">
+                    </ion-toggle>
+                    <span class="status-label" [class]="product.active ? 'active' : 'inactive'">
+                      {{ getStatusLabel(product.active) }}
+                    </span>
+                  </div>
                 </td>
 
                 <!-- Actions -->

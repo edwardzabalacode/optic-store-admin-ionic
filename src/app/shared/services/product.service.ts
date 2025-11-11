@@ -16,8 +16,8 @@ export class ProductService {
   private http = inject(HttpClient);
   private authService = inject(AuthService);
 
-  getProducts(page: number = 1, pageSize: number = 10): Observable<ApiResponse<Product>> {
-    const params = {
+  getProducts(page: number = 1, pageSize: number = 10, onlyActive: boolean = false): Observable<ApiResponse<Product>> {
+    const params: any = {
       'pagination[page]': page.toString(),
       'pagination[pageSize]': pageSize.toString(),
       'populate[0]': 'brand',
@@ -34,6 +34,12 @@ export class ProductService {
       'populate[11]': 'lists',
       'populate[12]': 'sizes'
     };
+
+    // Filter by active products only for public views
+    if (onlyActive) {
+      params['filters[active][$eq]'] = 'true';
+    }
+
     return from(this.authService.getAuthHeader()).pipe(
       switchMap(headers =>
         this.http.get<ApiResponse<Product>>(this.apiUrl, {
@@ -150,9 +156,14 @@ export class ProductService {
 
   uploadImage(formData: FormData): Observable<any> {
     return from(this.authService.getAuthHeader()).pipe(
-      switchMap(headers => 
+      switchMap(headers =>
         this.http.post(`${environment.API_URL}/upload`, formData, headers)
       )
     );
+  }
+
+  // Public method - Only returns active products (for frontend/public pages)
+  getActiveProducts(page: number = 1, pageSize: number = 10): Observable<ApiResponse<Product>> {
+    return this.getProducts(page, pageSize, true);
   }
 } 

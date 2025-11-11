@@ -14,8 +14,9 @@
     </ion-toolbar>
   </ion-header>
 
-  <!-- Search and Filter Container -->
-  <div class="search-container">
+  <div class="page-content-wrapper">
+    <!-- Search and Filter Container -->
+    <div class="search-container">
     <ion-searchbar 
       [(ngModel)]="searchTerm"
       (ionInput)="onSearchChange($event)"
@@ -103,14 +104,15 @@
     </ion-list>
   }
 
-  <!-- Infinite Scroll -->
-  <ion-infinite-scroll 
-    threshold="100px" 
-    (ionInfinite)="loadMoreOrders($event)"
-    [disabled]="!hasMorePages">
-    <ion-infinite-scroll-content 
-      loadingSpinner="bubbles"
-      loadingText="Cargando más órdenes...">
-    </ion-infinite-scroll-content>
-  </ion-infinite-scroll>
+    <!-- Infinite Scroll -->
+    <ion-infinite-scroll
+      threshold="100px"
+      (ionInfinite)="loadMoreOrders($event)"
+      [disabled]="!hasMorePages">
+      <ion-infinite-scroll-content
+        loadingSpinner="bubbles"
+        loadingText="Cargando más órdenes...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
 </ion-content> 

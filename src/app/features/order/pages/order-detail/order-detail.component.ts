@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, Input } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { OrderService } from '../../services/order.service';
 import { Order, OrderStatus } from '../../../../shared/models/order.interface';
 import { CommonModule } from '@angular/common';
-import { IonicModule, ToastController, AlertController, ActionSheetController } from '@ionic/angular';
+import { IonicModule, ToastController, AlertController, ActionSheetController, ModalController } from '@ionic/angular';
 import { environment } from '../../../../../environments/environment';
+import { addIcons } from 'ionicons';
+import { close } from 'ionicons/icons';
 
 @Component({
   selector: 'app-order-detail',
@@ -17,22 +19,28 @@ import { environment } from '../../../../../environments/environment';
   styleUrls: ['./order-detail.component.scss']
 })
 export class OrderDetailComponent implements OnInit {
+  @Input() orderId?: string;
+
   order: Order | null = null;
   loading = true;
   OrderStatus = OrderStatus;
   private openLensDetails: Set<string> = new Set();
   IMAGE_URL = environment.IMAGE_URL;
+
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
     private orderService: OrderService,
     private toastController: ToastController,
     private alertController: AlertController,
-    private actionSheetController: ActionSheetController
-  ) { }
+    private actionSheetController: ActionSheetController,
+    private modalController: ModalController
+  ) {
+    addIcons({ close });
+  }
 
   ngOnInit(): void {
-    const orderId = this.route.snapshot.paramMap.get('id');
+    // Try to get orderId from Input (modal) first, then from route params
+    const orderId = this.orderId || this.route.snapshot.paramMap.get('id');
     console.log('Order ID:', orderId);
     if (orderId) {
       this.loadOrder(orderId);
@@ -252,6 +260,6 @@ export class OrderDetailComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/tabs/tab3']);
+    this.modalController.dismiss();
   }
 } 

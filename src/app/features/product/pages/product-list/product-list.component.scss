@@ -5,6 +5,35 @@ ion-content {
   --background: transparent;
 }
 
+// Override global styles - ion-header must cover full width
+ion-header {
+  @media (min-width: 992px) {
+    // Override global.scss that limits ion-header
+    display: block !important;
+    justify-content: unset !important;
+
+    ion-toolbar {
+      // Override global.scss max-width limitation
+      max-width: none !important;
+      width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+
+    ion-title {
+      // Center the title content with same width as page content
+      max-width: 1400px;
+      width: 100%;
+      padding-left: 24px;
+      padding-right: 24px;
+      margin: 0 auto;
+    }
+  }
+}
+
 // Page Content Wrapper for Desktop Centering
 .page-content-wrapper {
   width: 100%;
@@ -202,20 +231,22 @@ ion-item {
         align-items: flex-end;
         gap: 2px;
         flex-shrink: 0;
-        
+
         .variants {
           font-size: 0.75rem;
           color: var(--ion-text-color-secondary);
         }
-        
+
         .status {
           font-size: 0.75rem;
           font-weight: 500;
-          
+          min-width: 50px; // Fixed minimum width to prevent text size changes
+          text-align: right;
+
           &.active {
             color: var(--ion-color-success);
           }
-          
+
           &.inactive {
             color: var(--ion-color-medium);
           }
@@ -484,9 +515,97 @@ ion-item {
   }
 }
 
+// ========================================
+// STATUS TOGGLE STYLES
+// ========================================
 
+// Mobile view toggle
+ion-item {
+  .status-toggle {
+    margin-right: 8px;
+    flex-shrink: 0; // Prevent toggle from shrinking
+    width: 44px; // Fixed width to prevent layout shifts
 
+    &::part(track) {
+      height: 24px;
+      width: 44px;
+      border-radius: 12px;
+    }
 
+    &::part(handle) {
+      width: 20px;
+      height: 20px;
+    }
+
+    // Active state - green
+    &.toggle-checked {
+      --background-checked: var(--ion-color-success);
+      --handle-background-checked: white;
+    }
+
+    // Inactive state - gray
+    &:not(.toggle-checked) {
+      --background: var(--ion-color-medium);
+      --handle-background: white;
+    }
+  }
+}
+
+// Desktop table toggle
+.table-status {
+  text-align: center;
+  width: 140px; // Fixed width to prevent layout shifts
+
+  .status-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .status-toggle {
+    flex-shrink: 0; // Prevent toggle from shrinking
+
+    &::part(track) {
+      height: 26px;
+      width: 48px;
+      border-radius: 13px;
+    }
+
+    &::part(handle) {
+      width: 22px;
+      height: 22px;
+    }
+
+    // Active state - green
+    &.toggle-checked {
+      --background-checked: var(--ion-color-success);
+      --handle-background-checked: white;
+    }
+
+    // Inactive state - gray
+    &:not(.toggle-checked) {
+      --background: var(--ion-color-medium);
+      --handle-background: white;
+    }
+  }
+
+  .status-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 60px; // Fixed minimum width to prevent label size changes
+    text-align: left;
+
+    &.active {
+      color: var(--ion-color-success);
+    }
+
+    &.inactive {
+      color: var(--ion-color-medium);
+    }
+  }
+}
 
 
 

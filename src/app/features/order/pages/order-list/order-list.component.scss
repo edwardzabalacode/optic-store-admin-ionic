@@ -3,6 +3,49 @@ ion-content {
   --background: transparent;
 }
 
+// Override global styles - ion-header must cover full width
+ion-header {
+  @media (min-width: 992px) {
+    // Override global.scss that limits ion-header
+    display: block !important;
+    justify-content: unset !important;
+
+    ion-toolbar {
+      // Override global.scss max-width limitation
+      max-width: none !important;
+      width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+
+    ion-title {
+      // Center the title content with same width as page content
+      max-width: 1400px;
+      width: 100%;
+      padding-left: 24px;
+      padding-right: 24px;
+      margin: 0 auto;
+    }
+  }
+}
+
+// Page Content Wrapper for Desktop Centering
+.page-content-wrapper {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 992px) {
+  .page-content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+}
+
 // Search bar and filter button container
 .search-container {
   display: flex;
@@ -10,6 +53,10 @@ ion-content {
   gap: 12px;
   padding: 0 16px;
   margin-bottom: 16px;
+
+  @media (min-width: 992px) {
+    padding: 0;
+  }
 }
 
 // Search bar styling
@@ -54,7 +101,11 @@ ion-searchbar {
 .filter-container {
   padding: 0 16px;
   margin-bottom: 16px;
-  
+
+  @media (min-width: 992px) {
+    padding: 0;
+  }
+
   ion-item {
     --background: transparent;
     --border-radius: 12px;
