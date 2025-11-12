@@ -5,6 +5,7 @@ import { LensTypeDialogComponent } from '../../components/lens-type-dialog/lens-
 import { ApiResponse } from '../../../../shared/models/api-response.interface';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../../../environments/environment';
 import {
   IonContent,
   IonHeader,
@@ -78,6 +79,7 @@ export class LensTypeComponent implements OnInit {
   loading = true;
   searchTerm = '';
   reorderEnabled = false;
+  imageUrl = environment.IMAGE_URL;
   
   private modalController = inject(ModalController);
   private alertController = inject(AlertController);
@@ -115,6 +117,8 @@ export class LensTypeComponent implements OnInit {
       next: (response: ApiResponse<LensType>) => {
         this.lensTypes = response.data;
         this.filteredLensTypes = [...this.lensTypes];
+        console.log('Lens types loaded:', this.lensTypes);
+        console.log('First item image structure:', this.lensTypes[0]?.image);
         this.loading = false;
       },
       error: async (error) => {
@@ -141,7 +145,7 @@ export class LensTypeComponent implements OnInit {
     modal.onDidDismiss().then(async (result) => {
       if (result.data) {
         if (lensType) {
-          await this.updateLensType(lensType.id, result.data);
+          await this.updateLensType(lensType.documentId, result.data);
         } else {
           await this.createLensType(result.data);
         }
@@ -176,7 +180,7 @@ export class LensTypeComponent implements OnInit {
     });
   }
 
-  private async updateLensType(id: number, lensTypeData: any): Promise<void> {
+  private async updateLensType(id: string, lensTypeData: any): Promise<void> {
     this.lensTypeService.updateLensType(id, lensTypeData).subscribe({
       next: async () => {
         this.loadLensTypes();
@@ -214,7 +218,7 @@ export class LensTypeComponent implements OnInit {
           text: 'Eliminar',
           role: 'destructive',
           handler: () => {
-            this.lensTypeService.deleteLensType(lensType.id).subscribe({
+            this.lensTypeService.deleteLensType(lensType.documentId).subscribe({
               next: async () => {
                 this.loadLensTypes();
                 const toast = await this.toastController.create({
@@ -323,8 +327,8 @@ export class LensTypeComponent implements OnInit {
 
   private updateLensTypesOrder(): void {
     // Create array of items with updated sort values
-    const updatePromises = this.filteredLensTypes.map(lensType => 
-      this.lensTypeService.updateLensType(lensType.id, { sort: lensType.sort })
+    const updatePromises = this.filteredLensTypes.map(lensType =>
+      this.lensTypeService.updateLensType(lensType.documentId, { sort: lensType.sort })
     );
 
     // Execute all updates

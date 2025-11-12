@@ -64,12 +64,16 @@
     <!-- Mobile View: List -->
     <ion-list class="mobile-view" inset>
       <ion-reorder-group [disabled]="!reorderEnabled" (ionItemReorder)="handleReorder($event)">
-        @for (lensType of filteredLensTypes; track lensType.id) {
+        @for (lensType of filteredLensTypes; track lensType.documentId) {
           <ion-item>
             <!-- Avatar -->
             <ion-avatar slot="start">
               <div class="lens-type-avatar">
-                <ion-icon name="glasses-outline"></ion-icon>
+                @if (lensType.image?.url) {
+                  <img [src]="imageUrl + lensType.image?.url" [alt]="lensType.name" />
+                } @else {
+                  <ion-icon name="glasses-outline"></ion-icon>
+                }
               </div>
             </ion-avatar>
 
@@ -112,7 +116,7 @@
               @if (reorderEnabled) {
                 <th class="text-center">Orden</th>
               }
-              <th>Icono</th>
+              <th>Imagen</th>
               <th>Nombre</th>
               <th>Uso</th>
               <th>Precio</th>
@@ -122,7 +126,7 @@
           </thead>
           <tbody>
             <ion-reorder-group [disabled]="!reorderEnabled" (ionItemReorder)="handleReorder($event)">
-              @for (lensType of filteredLensTypes; track lensType.id) {
+              @for (lensType of filteredLensTypes; track lensType.documentId) {
                 <tr>
                   @if (reorderEnabled) {
                     <td class="table-reorder">
@@ -133,7 +137,11 @@
                   <!-- Icon -->
                   <td class="table-icon">
                     <div class="lens-type-avatar">
-                      <ion-icon name="glasses-outline"></ion-icon>
+                      @if (lensType.image?.url) {
+                        <img [src]="imageUrl + lensType.image?.url" [alt]="lensType.name" />
+                      } @else {
+                        <ion-icon name="glasses-outline"></ion-icon>
+                      }
                     </div>
                   </td>
 

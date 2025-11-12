@@ -85,15 +85,14 @@ export class LensTypeDialogComponent implements OnInit {
       this.uploadProgress = 0;
 
       try {
-        let imageData = this.form.get('image')?.value;
+        let imageData = null;
 
+        // Si se seleccionó una nueva imagen, subirla
         if (this.selectedFile) {
           const uploadResponse = await this.lensTypeService.uploadImage(this.selectedFile).toPromise();
+          console.log('Upload response:', uploadResponse);
           if (uploadResponse && uploadResponse[0]) {
-            imageData = {
-              id: uploadResponse[0].id,
-              url: uploadResponse[0].url
-            };
+            imageData = uploadResponse[0].id;
           }
         }
 
@@ -101,6 +100,12 @@ export class LensTypeDialogComponent implements OnInit {
           ...this.form.value,
           image: imageData
         };
+
+        // Si no hay nueva imagen y estamos editando, eliminar el campo image
+        // para preservar la relación existente en Strapi
+        if (!imageData && this.isEditMode && this.lensType?.image) {
+          delete formData.image;
+        }
 
         this.modalController.dismiss(formData, 'confirm');
       } catch (error) {

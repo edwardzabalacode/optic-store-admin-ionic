@@ -16,7 +16,7 @@ export class LensTypeService {
   private http = inject(HttpClient);
 
   getLensTypes(): Observable<ApiResponse<LensType>> {
-    const params = new HttpParams().set('populate', 'image');
+    const params = new HttpParams().set('populate', '*');
     return from(this.authService.getAuthHeader()).pipe(
       switchMap(headers => this.http.get<ApiResponse<LensType>>(this.apiUrl, {
         ...headers,
@@ -41,13 +41,13 @@ export class LensTypeService {
     );
   }
 
-  updateLensType(id: number, lensType: Partial<LensType>): Observable<ApiResponse<LensType>> {
+  updateLensType(id: string, lensType: Partial<LensType>): Observable<ApiResponse<LensType>> {
     return from(this.authService.getAuthHeader()).pipe(
       switchMap(headers => this.http.put<ApiResponse<LensType>>(`${this.apiUrl}/${id}`, { data: lensType }, headers))
     );
   }
 
-  deleteLensType(id: number): Observable<ApiResponse<LensType>> {
+  deleteLensType(id: string): Observable<ApiResponse<LensType>> {
     return from(this.authService.getAuthHeader()).pipe(
       switchMap(headers => this.http.delete<ApiResponse<LensType>>(`${this.apiUrl}/${id}`, headers))
     );

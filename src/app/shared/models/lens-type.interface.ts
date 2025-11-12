@@ -64,10 +64,11 @@ export interface Color {
 // Interface for the main LensType
 export interface LensType {
   id: number;
+  documentId: string;
   name: string;
   sort: number;
   description: string;
-  image: ImageData;
+  image: ImageData | null;
   recommend: boolean;
   price: number;
   usage: string;
